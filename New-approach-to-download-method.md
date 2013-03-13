@@ -3,6 +3,10 @@
 
 *[This page probably doesn't contain any useful info for almost everyone except me]*
 
+## Usage
+* Interruptible librepo Python bindings
+* Easy interruptible downloading in programs using librepo
+
 ## Brainstorming
 Unify approach to downloading.. Only one internal nonblocking download function:
 
