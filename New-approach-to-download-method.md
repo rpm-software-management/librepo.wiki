@@ -25,4 +25,23 @@ Example of new approach:
         rc = handle.break(res);
     } while (rc == LRE_DOWNLOADING);
 
+## Internal implementation
 
+    typedef enum {
+        LR_DOWNLOAD_PREPARED;
+        LR_DOWNLOAD_INPROGRESS;
+        LR_DOWNLOAD_FAILED;
+        LR_DOWNLOAD_SUCCESSFUL;
+    } lr_DownloadStatus;
+
+New lr_Download object:
+
+    typedef struct {
+      lr_SharedCallbackData shared_cb_data;
+      lr_CallbackData cb_data[];  // Each easy_handle has its own cb_data
+      lr_CurlTargetList targets;
+    } lr_Download;
+
+New attributes in lr_Handle:
+* status of download `lr_DownloadStatus`
+* download data `lr_Download`
