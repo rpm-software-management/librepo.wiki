@@ -28,10 +28,11 @@ Example of new approach:
 ## Internal implementation
 
     typedef enum {
-        LR_DOWNLOAD_PREPARED;
-        LR_DOWNLOAD_INPROGRESS;
-        LR_DOWNLOAD_FAILED;
-        LR_DOWNLOAD_SUCCESSFUL;
+      LR_DOWNLOAD_NONE;
+      LR_DOWNLOAD_PREPARED;
+      LR_DOWNLOAD_INPROGRESS;
+      LR_DOWNLOAD_FAILED;
+      LR_DOWNLOAD_SUCCESSFUL;
     } lr_DownloadStatus;
 
 New lr_Download object:
