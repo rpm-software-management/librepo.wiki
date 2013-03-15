@@ -1,7 +1,8 @@
 - Why? Because the blocking during download is bad!
 - How to solve it? Use internally only nonblocking curl multi handle.
 
-*[This page probably doesn't contain any useful info for almost everyone except me]*
+* [ *This page probably doesn't contain any useful info for almost everyone except me* ]
+* [ All codes are more or less C pseudo code - do not expect its functionality and syntactic validity! ]
 
 ## Usage
 * Interruptible librepo Python bindings
@@ -27,7 +28,12 @@ Example of new approach:
 
 ## Internal implementation
 
-Finite State Machine
+Each repo module (yum, rpm, ..) implements its own Finite State Machine.
+All those FSM have a common interface and enum of states they can report to control function on higher level (implemented by lr_handle_perform function).
+
+    int lr_handle_perform(handle, result) {
+      // Check state of internal FSM
+    }
 
     typedef enum {
       LR_DOWNLOAD_NONE;
