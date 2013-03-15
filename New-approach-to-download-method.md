@@ -59,15 +59,20 @@ Example of new approach:
 The `lr_FsmData` object will be stored in `lr_Handle`.
 - It will be created by first call of `lr_handle_perform`
 - Destroyed after a final call - the call returning success or error code.
-- Content of the object:
- - State of TFSM
- - Download data (data associated with ongoing downloading)
-  - Used curl multihandle, all used curl easyhandles, opened files, mirrorlist, etc..
- - Checksum data (data associated with ongoing checksum calculations)
-  - List of files to process, processed files and its results, etc...
- - Repo Module FST data (state data for the RMFSM)
-  - void pointer for data used by RMFSM
-    
+
+**Content of the lr_FsmData object:**
+- State of TFSM
+- Download data (data associated with ongoing downloading)
+ - Used curl multihandle, all used curl easyhandles, opened files, mirrorlist, etc..
+- Checksum data (data associated with ongoing checksum calculations)
+ - List of files to process, processed files and its results, etc...
+- Repo Module FST data (state data for the RMFSM)
+ - void pointer for data used by RMFSM
+- Communication object (object used for data exchange between TFSM and RMFSM)
+ - RMFSM could "signalize" requests for TFSM ("Hey TFSM! I need to download this few files. Do your best!", "Hey TFSM! It's me again! I need to calculate checksum for this files.", ...)
+ - TFSM pass results of the requests through this object to the RMFSM.
+
+
 
 ## More pseudo codes (only draft!!)
 
