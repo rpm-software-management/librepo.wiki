@@ -3,6 +3,7 @@
 
 * [ *This page probably doesn't contain any useful info for almost everyone except me* ]
 * [ All codes are more or less C pseudo code - do not expect its functionality and syntactic validity! ]
+* [ Object in context of this document is in fact a simple structure (which may or may not have a associated functions). It is because some structures in librepo have a associated functions so it is more natural (at least for me) call them objects. ]
 
 ## Goals
 * Interruptible librepo Python bindings.
@@ -36,7 +37,7 @@ Example of new approach:
 - Main time consuming operations (**downloading and checksum calculation**) will be done outside of repo modules (out of RMFSM)! <- This should simplify repo modules implementation.
 - This operations with high time consumption will be done by TFSM itself (So there will be only one common download and checksum (non blocking) implementation for all modules).
 
-Pseudo code of lr_handle_perform (control function (TFSM) on the top level):
+#### Pseudo code of lr_handle_perform (control function (TFSM) on the top level):
 
     int lr_handle_perform(handle, result) {
       // LOOP
@@ -52,6 +53,14 @@ Pseudo code of lr_handle_perform (control function (TFSM) on the top level):
       //   - RMFS return LRE_* - Error - Break loop - report error to the higher level
       // LOOP END
     }
+
+#### Draft of possible interface and datatypes:
+
+The `lr_FsmData` object will be stored in `lr_Handle`.
+- It will be created by first call of `lr_handle_perform`
+- Destroyed after a final call - the call returning success or error code.
+- Content of the object will
+    
 
 ## More pseudo codes (only draft!!)
 
@@ -69,7 +78,7 @@ New lr_Download object:
       lr_SharedCallbackData shared_cb_data;
       lr_CallbackData cb_data[];  // Each easy_handle has its own cb_data
       lr_CurlTargetList targets;
-    } lr_Download;
+    } lr_PerformFsmData;
 
 New attributes in lr_Handle:
 * status of download `lr_DownloadStatus`
