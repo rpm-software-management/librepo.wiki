@@ -27,6 +27,8 @@ Example of new approach:
 
 ## Internal implementation
 
+Finite State Machine
+
     typedef enum {
       LR_DOWNLOAD_NONE;
       LR_DOWNLOAD_PREPARED;
