@@ -28,16 +28,32 @@ Example of new approach:
 
 ## Internal implementation
 
-- Each repo module (yum, rpm, ..) implements its own Finite State Machine.
-- All those FSM have a common interface and enum of states they can report to control function on higher level (implemented by lr_handle_perform function).
+- Each repo module (yum, rpm, ..) implements its own Finite State Machine (lets call them RMFSM - Repo Module Finite State Machine).
+- All those RMFSM have a common interface and enum of states they can report to control function on higher level (implemented by lr_handle_perform function). This control function itself is FMS (lets call it TFSM - Top Finite State Machine).
 
-How to do things in non blocking way as easily as possible:
-- Main time consuming operations (**downloading and checksum calculation**) will be done out of repo modules! (This should simplify module implementation.).
+### How to do things in non blocking way as easily as possible:
+
+- Main time consuming operations (**downloading and checksum calculation**) will be done outside of repo modules (out of RMFSM)! <- This should simplify repo modules implementation.
+- This operations with high time consumption will be done by TFSM itself (So there will be only one common download and checksum (non blocking) implementation for all modules).
+
+Pseudo code of lr_handle_perform (control function (TFSM) on the top level):
 
     int lr_handle_perform(handle, result) {
-      // Check the state of internal FSM - Are there any downloads or checksums to do?
-      // 
+      // LOOP
+      // Check the state of TFSM - Are there any downloads or checksums to do?
+      // If yes:
+      //  - download or calculate checksum in non blocking way
+      //    and continuously (based on LRO_PERFORMTIMEOUT)
+      //    return control to the higher level.
+      // If not: pass control to the RMFSM
+      //  - Act upon the results from RMFS
+      //   - Set internal state to download files/compute checksum
+      //   - RMFS return LRE_OK - All done - Break loop
+      //   - RMFS return LRE_* - Error - Break loop - report error to the higher level
+      // LOOP END
     }
+
+## More pseudo codes (only draft!!)
 
     typedef enum {
       LR_DOWNLOAD_NONE;
