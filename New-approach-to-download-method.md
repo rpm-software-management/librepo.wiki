@@ -97,8 +97,15 @@ lr_TfsmTask:
     } _lr_TfsmTask;
     typedef _lr_TfsmTask * lr_TfsmTask;
 
-   lr_tfsmtask_new_download(lr_TfsmTaskType type, lr_CurlTargetList *data);
-   lr_tfsmtask_result
+   // Private functions
+   void lr_tfsmtask_new(lr_TfsmTask task, lr_TfsmTaskType type, void *input);
+   void * lr_tfsmtask_results(lr_TfsmTask task);
+   void lr_tfsmtask_clear(lr_TfsmTask task);
+   // Public functions
+   void lr_tfsmtask_new_download(lr_TfsmTask task, lr_List *targets);
+   lr_DownloadResults lr_tfsmtask_results_download(lr_TfsmTask task);
+   void lr_tfsmtask_new_checksum(lr_TfsmTask task, lr_List *files);
+   lr_List lr_tfsmtask_results_checksum(lr_TfsmTask task);
 
 lr_TfsmData:
 
@@ -135,3 +142,4 @@ New attributes in lr_Handle:
 
 ## TODO (after this big rewrite)
 - Rename lr_CurlTargetList -> lr_DownloadTargets
+- Replace other internal lists by lr_List
