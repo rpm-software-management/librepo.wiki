@@ -1,16 +1,24 @@
-- Why? Because the blocking during download is bad!
-- How to solve it? Use internally only nonblocking curl multi handle.
+- Why?
+ - Because the blocking during download is bad! - E.g. Python bindings are not interruptible, no way to abort lr_handle_perform() gracefully, ...
+- How to solve it?
+ - Use nonblocking curl multi handle for downloading.
+ - Use nonblocking checksum calculation.
+ - Transform the lr_handle_perform() function to the Finite State Machine
+ - Transform Yum module (specifically lr_yum_perform function) to the Finite State Machine
+ - Transform downloading function to the Finite State Machine
+ - Transform checksum calculation to the Finite State Machine
+ - Interconnect this bunch of FSMs to the single (hopefully operational) unit
 
 * [ *This page probably doesn't contain any useful info for almost everyone except me* ]
 * [ All codes are more or less C pseudo code - do not expect its functionality and syntactic validity! ]
-* [ Object in context of this document is in fact a simple structure (which may or may not have a associated functions). It is because some structures in librepo have a associated functions so it is more natural (at least for me) call them objects. ]
+* [ Term "object" (in context of this document) refers to a struct with associated functions. ]
 
 ## Goals
 * Interruptible librepo Python bindings.
 * Simple and interruptible downloading in programs using librepo.
+* Achieve all of this without threading or multiprocessing.
 
-## Brainstorming
-Unify approach to downloading.. Only one internal nonblocking download function (no more lr_curl_single_download function! - maybe the function will stay here, but only as a wrapper over new lr_multi_download - uh, the name is really ugly - maybe rename)
+## Main idea
 
 Example of new approach:
 
@@ -27,29 +35,30 @@ Example of new approach:
         rc = handle.break(res);
     } while (rc == LRE_DOWNLOADING);
 
-## Internal implementation
+## Implementation
 
 - Each repo module (yum, rpm, ..) implements its own Finite State Machine (lets call them RMFSM - Repo Module Finite State Machine).
 - All those RMFSM have a common interface and enum of states they can report to control function on higher level (implemented by lr_handle_perform function). This control function itself is FMS (lets call it TFSM - Top Finite State Machine).
-- Main time consuming operations (**downloading and checksum calculation**) will be done outside of repo modules (out of RMFSM)! <- This should simplify repo modules implementation.
-- This operations with high time consumption will be done by TFSM itself (So there will be only one common download and checksum (non blocking) implementation for all modules).
-- There is need to implement non bocking downloading and checksum calculation.
+- Main time consuming operations (**downloading and checksum calculation**) will be done (this is not a mandatory) outside of repo modules (out of RMFSM)! <- This should simplify repo modules implementation.
+- This operations with high time consumption will be done by TFSM itself.
 
 ### Pseudo code of lr_handle_perform (control function (TFSM) on the top level):
 
     int lr_handle_perform(handle, result) {
-      // LOOP
+      int ret = LRE_DONE;
+      while (1) {
       // Check the state of TFSM - Are there any downloads or checksums to do?
       // If yes:
-      //  - download or calculate checksum in non blocking way
-      //    and continuously (based on LRO_PERFORMTIMEOUT)
-      //    return control to the higher level.
-      // If not: pass control to the RMFSM
-      //  - Act upon the results from RMFS
-      //   - Set internal state to download files/compute checksum
-      //   - RMFS return LRE_OK - All done - Break loop
-      //   - RMFS return LRE_* - Error - Break loop - report error to the higher level
-      // LOOP END
+      //  - do one step of download or checksum calculation
+      // If not:
+      //  -pass control to the RMFSM
+      //   - RMFS return LRE_INPROGRESS and task is set - prepare to checksum calculation or downloading on the next invocation
+      //   - RMFS return LRE_INPROGRESS - just continue
+      //   - RMFS return LRE_DONE - All done - Break loop
+      //   - RMFS return LRE_ERROR - Error - Break loop - ret = LRE_ERROR;
+      // return LRE_INPGORESS; (frequency is based on the value of the LRO_PERFORMTIMEOUT option)
+      }
+      return ret;
     }
 
 ### [Draft] of TFSM - possible interface and datatypes:
@@ -155,28 +164,6 @@ Draft:
     void lr_checksum_ctx_add_fd(lr_ChecksumCtx ctx, int fd, lr_ChecksumType type);
     int lr_checksum_perform(lr_ChecksumCtx ctx);
     lr_List lr_checksum_ctx_results(lr_ChecksumCtx ctx);  // Return reference to list of lr_ChecksumResults
-
-## More pseudo codes (only draft!!)
-
-    typedef enum {
-      LR_DOWNLOAD_NONE;
-      LR_DOWNLOAD_PREPARED;
-      LR_DOWNLOAD_INPROGRESS;
-      LR_DOWNLOAD_FAILED;
-      LR_DOWNLOAD_SUCCESSFUL;
-    } lr_DownloadStatus;
-
-New lr_Download object:
-
-    typedef struct {
-      lr_SharedCallbackData shared_cb_data;
-      lr_CallbackData cb_data[];  // Each easy_handle has its own cb_data
-      lr_CurlTargetList targets;
-    } lr_PerformFsmData;
-
-New attributes in lr_Handle:
-* status of download `lr_DownloadStatus`
-* download data `lr_Download`
 
 ## TODO (after this big rewrite)
 - Rename lr_CurlTargetList -> lr_DownloadTargets
