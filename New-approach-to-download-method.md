@@ -101,7 +101,8 @@ lr_TfsmData:
       LR_TFSM_ERROR,
       LR_TFSM_MODULE,
       LR_TFSM_DOWNLOAD,
-      LR_TFSM_CHECKSUM,
+      LR_TFSM_CHECKSUM_FD,
+      LR_TFSM_CHECKSUM_FN,
       LR_TFSM_DONE,
     } lr_TfsmState;
     
@@ -116,7 +117,45 @@ lr_TfsmData:
 
 ### Draft of Checksumming FSM (CSFSM) - possible interface and datatypes:
 
+- All current checksumming functions stay untouched. 
+- But there is need to have a non blocking checksumming function (some repodata files could have a files with sizes >100M so calculating checksum is pretty time consuming operation).
+- lr_checksum_perform(lr_ChecksumCtx ctx) could return LRE_BADARG, LRE_INPROGRESS and LRE_DONE.
 
+Draft:
+
+    // Input lr_List item
+    typedef struct {
+      int fd;
+      char *path;
+      lr_ChecksumType type;
+    } _lr_ChecksumTarget;
+    typedef _lr_ChecksumTarget * lr_ChecksumTarget;
+
+    // Output lr_List item
+    typedef struct {
+      int fd;
+      char *path;
+      lr_ChecksumType type;
+      char *checksum;
+      lr_Error err;  // Encountered error or NULL if no error
+    } _lr_ChecksumResult;
+    typedef _lr_ChecksumResult * lr_ChecksumResult;
+
+    typedef struct {
+      lr_List waiting;   // List of lr_ChecksumTargets
+      lr_List finished;  // List of lr_ChecksumResults
+      // Current unfinished checksum
+      EVP_MD_CTX *ctx;  /*!< Context */
+      int fd;           /*!< Processed fd */
+    } _lr_ChecksumData;
+    typedef _lr_CheckumData * lr_ChecksumCtx;
+
+    lr_ChecksumCtx lr_checksum_ctx_new();
+    void lr_checksum_ctx_free(lr_ChecksumCtx ctx);
+    void lr_checksum_ctx_add_fn(lr_ChecksumCtx ctx, const char *filename, lr_ChecksumType type);
+    void lr_checksum_ctx_add_fd(lr_ChecksumCtx ctx, int fd, lr_ChecksumType type);
+    lr_checksum_perform(lr_ChecksumCtx ctx);
+    lr_List lr_checksum_ctx_results(lr_ChecksumCtx ctx);  // Return reference to list of lr_ChecksumResults
 
 ## More pseudo codes (only draft!!)
 
@@ -143,3 +182,5 @@ New attributes in lr_Handle:
 ## TODO (after this big rewrite)
 - Rename lr_CurlTargetList -> lr_DownloadTargets
 - Replace other internal lists by lr_List
+- Add some new options to the lr_ChecksumContext
+ - Timeout option (to avoid too many quick returns on high performance computers)
