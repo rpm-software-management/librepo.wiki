@@ -68,11 +68,48 @@ The `lr_FsmData` object will be stored in `lr_Handle`.
  - List of files to process, processed files and its results, etc...
 - Repo Module FST data (state data for the RMFSM)
  - void pointer for data used by RMFSM
-- Communication object (object used for data exchange between TFSM and RMFSM)
+- Task object (object used for data exchange between TFSM and RMFSM)
  - RMFSM could "signalize" requests for TFSM ("Hey TFSM! I need to download this few files. Do your best!", "Hey TFSM! It's me again! I need to calculate checksum for this files.", ...)
  - TFSM pass results of the requests through this object to the RMFSM.
 
+lr_TfsmState:
 
+    typedef enum {
+      LR_TFSM_START,
+      LR_TFSM_ERROR,
+      LR_TFSM_MODULE,
+      LR_TFSM_DOWNLOAD,
+      LR_TFSM_CHECKSUM,
+      LR_TFSM_DONE,
+    } lr_TfsmState;
+
+lr_TfsmTask:
+
+    typedef enum {
+      LR_TFSM_TASK_DOWNLOAD,
+      LR_TFSM_TASK_CHECKSUM,
+    } lr_TfsmTaskType;
+
+    typedef struct {
+      lr_TfsmTaskType type;
+      void *input;
+      void *result;
+    } _lr_TfsmTask;
+    typedef _lr_TfsmTask * lr_TfsmTask;
+
+   lr_tfsmtask_new_download(lr_TfsmTaskType type, lr_CurlTargetList *data);
+   lr_tfsmtask_result
+
+lr_TfsmData:
+
+    typedef struct {
+      lr_TfsmState state;
+      lr_DownloadData download_data;
+      lr_ChecksumData checksum_data;
+      lr_TfsmTask tfsm_task; 
+      void * rmfsm_data;
+    } _lr_TfsmData;
+    typedef _lr_TfsmData * lr_TfsmData;
 
 ## More pseudo codes (only draft!!)
 
@@ -95,3 +132,6 @@ New lr_Download object:
 New attributes in lr_Handle:
 * status of download `lr_DownloadStatus`
 * download data `lr_Download`
+
+## TODO (after this big rewrite)
+- Rename lr_CurlTargetList -> lr_DownloadTargets
