@@ -31,13 +31,11 @@ Example of new approach:
 
 - Each repo module (yum, rpm, ..) implements its own Finite State Machine (lets call them RMFSM - Repo Module Finite State Machine).
 - All those RMFSM have a common interface and enum of states they can report to control function on higher level (implemented by lr_handle_perform function). This control function itself is FMS (lets call it TFSM - Top Finite State Machine).
-
-### How to do things in non blocking way as easily as possible:
-
 - Main time consuming operations (**downloading and checksum calculation**) will be done outside of repo modules (out of RMFSM)! <- This should simplify repo modules implementation.
 - This operations with high time consumption will be done by TFSM itself (So there will be only one common download and checksum (non blocking) implementation for all modules).
+- There is need to implement non bocking downloading and checksum calculation.
 
-#### Pseudo code of lr_handle_perform (control function (TFSM) on the top level):
+### Pseudo code of lr_handle_perform (control function (TFSM) on the top level):
 
     int lr_handle_perform(handle, result) {
       // LOOP
@@ -54,7 +52,7 @@ Example of new approach:
       // LOOP END
     }
 
-#### Draft of possible interface and datatypes:
+### Draft of TFSM - possible interface and datatypes:
 
 The `lr_FsmData` object will be stored in `lr_Handle`.
 - It will be created by first call of `lr_handle_perform`
@@ -72,17 +70,6 @@ The `lr_FsmData` object will be stored in `lr_Handle`.
  - RMFSM could "signalize" requests for TFSM ("Hey TFSM! I need to download this few files. Do your best!", "Hey TFSM! It's me again! I need to calculate checksum for this files.", ...)
  - TFSM pass results of the requests through this object to the RMFSM.
 
-lr_TfsmState:
-
-    typedef enum {
-      LR_TFSM_START,
-      LR_TFSM_ERROR,
-      LR_TFSM_MODULE,
-      LR_TFSM_DOWNLOAD,
-      LR_TFSM_CHECKSUM,
-      LR_TFSM_DONE,
-    } lr_TfsmState;
-
 lr_TfsmTask:
 
     typedef enum {
@@ -96,19 +83,28 @@ lr_TfsmTask:
       void *result;
     } _lr_TfsmTask;
     typedef _lr_TfsmTask * lr_TfsmTask;
-
-   // Private functions
-   void lr_tfsmtask_new(lr_TfsmTask task, lr_TfsmTaskType type, void *input);
-   void * lr_tfsmtask_results(lr_TfsmTask task);
-   void lr_tfsmtask_clear(lr_TfsmTask task);
-   // Public functions
-   void lr_tfsmtask_new_download(lr_TfsmTask task, lr_List *targets);
-   lr_DownloadResults lr_tfsmtask_results_download(lr_TfsmTask task);
-   void lr_tfsmtask_new_checksum(lr_TfsmTask task, lr_List *files);
-   lr_List lr_tfsmtask_results_checksum(lr_TfsmTask task);
+    
+    // Private functions
+    void lr_tfsmtask_new(lr_TfsmTask task, lr_TfsmTaskType type, void *input);
+    void * lr_tfsmtask_results(lr_TfsmTask task);
+    void lr_tfsmtask_clear(lr_TfsmTask task);
+    // Public functions
+    void lr_tfsmtask_new_download(lr_TfsmTask task, lr_List *targets);
+    lr_DownloadResults lr_tfsmtask_results_download(lr_TfsmTask task);
+    void lr_tfsmtask_new_checksum(lr_TfsmTask task, lr_List *files);
+    lr_List lr_tfsmtask_results_checksum(lr_TfsmTask task);
 
 lr_TfsmData:
 
+    typedef enum {
+      LR_TFSM_START,
+      LR_TFSM_ERROR,
+      LR_TFSM_MODULE,
+      LR_TFSM_DOWNLOAD,
+      LR_TFSM_CHECKSUM,
+      LR_TFSM_DONE,
+    } lr_TfsmState;
+    
     typedef struct {
       lr_TfsmState state;
       lr_DownloadData download_data;
@@ -117,6 +113,10 @@ lr_TfsmData:
       void * rmfsm_data;
     } _lr_TfsmData;
     typedef _lr_TfsmData * lr_TfsmData;
+
+### Draft of Checksumming FSM (CSFSM) - possible interface and datatypes:
+
+
 
 ## More pseudo codes (only draft!!)
 
