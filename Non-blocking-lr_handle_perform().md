@@ -1,12 +1,13 @@
 - Why?
  - Because the blocking during download is bad! - E.g. Python bindings are not interruptible, no way to abort lr_handle_perform() gracefully, ...
 - How to solve it?
- - Transform the lr_handle_perform() function to the Finite State Machine
- - Transform Yum module (specifically lr_yum_perform function) to the Finite State Machine
- - Transform downloading function to the Finite State Machine and use nonblocking curl multi handle for downloading.
- - Transform checksum calculation to the Finite State Machine to provide a non-blocking checksum calculation
- - Interconnect this bunch of FSMs to the single (hopefully operational) unit
+ - Transform the lr_handle_perform() function to the Finite State Machine.
+ - Transform Yum module (specifically lr_yum_perform function) to the Finite State Machine.
+ - Transform downloading function to the Finite State Machine and use nonblocking curl multi handle.
+ - Transform checksum calculation to the Finite State Machine.
+ - Interconnect this bunch of FSMs to the single (hopefully operational) unit.
 
+## Notes:
 * [ *This page probably doesn't contain any useful info for almost everyone except me* ]
 * [ All codes are more or less C pseudo code - do not expect its functionality and syntactic validity! ]
 * [ Term "object" (in context of this document) refers to a struct with associated functions. ]
