@@ -152,8 +152,9 @@ Draft:
       lr_List waiting;   // List of lr_ChecksumTargets
       lr_List finished;  // List of lr_ChecksumResults
       // Current unfinished checksum
-      EVP_MD_CTX *ctx;  /*!< Context */
-      int fd;           /*!< Processed fd */
+      lr_ChecksumTarget *target;  /*!< Pointer to waiting list */
+      EVP_MD_CTX *ctx;            /*!< Context */
+      int fd;                     /*!< Processed fd */
     } _lr_ChecksumCtx;
     typedef _lr_ChecksumCtx * lr_ChecksumCtx;
 
