@@ -52,7 +52,7 @@ Example of new approach:
       // LOOP END
     }
 
-### Draft of TFSM - possible interface and datatypes:
+### [Draft] of TFSM - possible interface and datatypes:
 
 The `lr_FsmData` object will be stored in `lr_Handle`.
 - It will be created by first call of `lr_handle_perform`
@@ -70,6 +70,10 @@ The `lr_FsmData` object will be stored in `lr_Handle`.
  - RMFSM could "signalize" requests for TFSM ("Hey TFSM! I need to download this few files. Do your best!", "Hey TFSM! It's me again! I need to calculate checksum for this files.", ...)
  - TFSM pass results of the requests through this object to the RMFSM.
 
+**lr_TfsmTask**
+- This object serves as mediator for setting tasks to the TFSM from an RMFSM.
+- When RMFSM sets a task and return control to TFSM, the TFSM will do the task and call RMFSM again after the task is complete. So there is guaranteed that RMFSM will have available results on the next invocation.
+
 lr_TfsmTask:
 
     typedef enum {
@@ -79,20 +83,16 @@ lr_TfsmTask:
 
     typedef struct {
       lr_TfsmTaskType type;
-      void *input;
-      void *result;
+      void *ctx;
     } _lr_TfsmTask;
     typedef _lr_TfsmTask * lr_TfsmTask;
     
     // Private functions
-    void lr_tfsmtask_new(lr_TfsmTask task, lr_TfsmTaskType type, void *input);
-    void * lr_tfsmtask_results(lr_TfsmTask task);
+    void lr_tfsmtask_new(lr_TfsmTask task, lr_TfsmTaskType type, void *ctx);
     void lr_tfsmtask_clear(lr_TfsmTask task);
     // Public functions
-    void lr_tfsmtask_new_download(lr_TfsmTask task, lr_List *targets);
-    lr_DownloadResults lr_tfsmtask_results_download(lr_TfsmTask task);
-    void lr_tfsmtask_new_checksum(lr_TfsmTask task, lr_List *files);
-    lr_List lr_tfsmtask_results_checksum(lr_TfsmTask task);
+    void lr_tfsmtask_new_download(lr_TfsmTask task, lr_DownloadCtx *ctx);
+    void lr_tfsmtask_new_checksum(lr_TfsmTask task, lr_ChecksumCtx *ctx);
 
 lr_TfsmData:
 
@@ -101,24 +101,23 @@ lr_TfsmData:
       LR_TFSM_ERROR,
       LR_TFSM_MODULE,
       LR_TFSM_DOWNLOAD,
-      LR_TFSM_CHECKSUM_FD,
-      LR_TFSM_CHECKSUM_FN,
+      LR_TFSM_CHECKSUM,
       LR_TFSM_DONE,
     } lr_TfsmState;
     
     typedef struct {
       lr_TfsmState state;
-      lr_DownloadData download_data;
-      lr_ChecksumData checksum_data;
+      lr_DownloadCtx download_ctx;
+      lr_ChecksumCtx checksum_ctx;
       lr_TfsmTask tfsm_task; 
       void * rmfsm_data;
     } _lr_TfsmData;
     typedef _lr_TfsmData * lr_TfsmData;
 
-### Draft of Checksumming FSM (CSFSM) - possible interface and datatypes:
+### [Draft] of Checksumming FSM (CSFSM) - possible interface and datatypes:
 
 - All current checksumming functions stay untouched. 
-- But there is need to have a non blocking checksumming function (some repodata files could have a files with sizes >100M so calculating checksum is pretty time consuming operation).
+- But there is need to have a non blocking checksumming function (a repodata could have a files with sizes >100M so calculating checksum could be a pretty time consuming operation).
 - lr_checksum_perform(lr_ChecksumCtx ctx) could return LRE_BADARG, LRE_INPROGRESS and LRE_DONE.
 
 Draft:
@@ -147,14 +146,14 @@ Draft:
       // Current unfinished checksum
       EVP_MD_CTX *ctx;  /*!< Context */
       int fd;           /*!< Processed fd */
-    } _lr_ChecksumData;
-    typedef _lr_CheckumData * lr_ChecksumCtx;
+    } _lr_ChecksumCtx;
+    typedef _lr_ChecksumCtx * lr_ChecksumCtx;
 
     lr_ChecksumCtx lr_checksum_ctx_new();
     void lr_checksum_ctx_free(lr_ChecksumCtx ctx);
     void lr_checksum_ctx_add_fn(lr_ChecksumCtx ctx, const char *filename, lr_ChecksumType type);
     void lr_checksum_ctx_add_fd(lr_ChecksumCtx ctx, int fd, lr_ChecksumType type);
-    lr_checksum_perform(lr_ChecksumCtx ctx);
+    int lr_checksum_perform(lr_ChecksumCtx ctx);
     lr_List lr_checksum_ctx_results(lr_ChecksumCtx ctx);  // Return reference to list of lr_ChecksumResults
 
 ## More pseudo codes (only draft!!)
