@@ -1,12 +1,10 @@
 - Why?
  - Because the blocking during download is bad! - E.g. Python bindings are not interruptible, no way to abort lr_handle_perform() gracefully, ...
 - How to solve it?
- - Use nonblocking curl multi handle for downloading.
- - Use nonblocking checksum calculation.
  - Transform the lr_handle_perform() function to the Finite State Machine
  - Transform Yum module (specifically lr_yum_perform function) to the Finite State Machine
- - Transform downloading function to the Finite State Machine
- - Transform checksum calculation to the Finite State Machine
+ - Transform downloading function to the Finite State Machine and use nonblocking curl multi handle for downloading.
+ - Transform checksum calculation to the Finite State Machine to provide a non-blocking checksum calculation
  - Interconnect this bunch of FSMs to the single (hopefully operational) unit
 
 * [ *This page probably doesn't contain any useful info for almost everyone except me* ]
