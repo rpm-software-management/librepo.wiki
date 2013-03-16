@@ -38,7 +38,7 @@ Example of new approach:
 
 - Each repo module (yum, rpm, ..) implements its own Finite State Machine (lets call them RMFSM - Repo Module Finite State Machine).
 - All those RMFSM have a common interface and enum of states they can report to control function on higher level (implemented by lr_handle_perform function). This control function itself is FMS (lets call it TFSM - Top Finite State Machine).
-- Main time consuming operations (**downloading and checksum calculation**) will be done (this is not a mandatory) outside of repo modules (out of RMFSM)! <- This should simplify repo modules implementation.
+- Main time consuming operations (**downloading and checksum calculation**) will be done outside of repo modules (out of RMFSM but!! this is not a mandatory - for a small file it's perfectly fine do the checksum in the blocking way in RMFSM).
 - This operations with high time consumption will be done by TFSM itself.
 
 ### Pseudo code of lr_handle_perform (control function (TFSM) on the top level):
