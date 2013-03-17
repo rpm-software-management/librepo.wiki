@@ -165,6 +165,51 @@ Draft:
     int lr_checksum_perform(lr_ChecksumCtx ctx);
     lr_List lr_checksum_ctx_results(lr_ChecksumCtx ctx);  // Return reference to list of lr_ChecksumResults
 
+### [Draft] of Downloading FSM (DFSM) - possible interface and datatypes:
+
+Draft:
+
+    // Input lr_List item
+    typedef struct {
+      // Attributes set by user
+      int fd;                  /*!< Opened fd where data will be written to */
+      char *url;               /*!< Relative URL */
+      char *baseurl;           /*!< Instead of mirror use this baseurl */
+      lr_ChecksumType type;    /*!< Checksum type */
+      char *checksum;          /*!< Expected checksum */
+      // Internal attributes
+      int downloaded;          /*!< Already downloaded? 0 - no, otherwise - yes */
+      CURL *handle;            /*!< CURL easy handle */
+      FILE *f;                 /*!< Opened file handle from fd */
+      lr_CbData cb_data;       /*!< Handle callback data */
+    } _lr_DownloadTarget;
+    typedef _lr_DownloadTarget * lr_DownloadTarget;
+
+    // Output lr_List item
+    typedef struct {
+      int fd;
+      char *url;
+      char *complete_url;  /*!< Full URL where file was downloaded */
+      lr_Error err;        /*!< Encountered error or NULL if no error */
+    } _lr_DownloadResult;
+    typedef _lr_DownloadResult * lr_DownloadResult;
+
+    typedef struct {
+      lr_List waiting;   // List of lr_DownloadTargets
+      lr_List finished;  // List of lr_DownloadResults
+      // Current unfinished download
+      lr_InternalMIrrorlist iml;
+      CURLM *handle;
+      lr_SharedCbData scb_data;
+    } _lr_ChecksumCtx;
+    typedef _lr_ChecksumCtx * lr_ChecksumCtx;
+
+    lr_DownloadCtx lr_download_ctx_new();
+    void lr_download_ctx_free(lr_DownloadCtx ctx);
+    void lr_download_ctx_add_url(lr_DownloadCtx ctx, const char *url, int fd, lr_ChecksumType type, const char *checksum);
+    int lr_download_perform(lr_DownloadCtx ctx);
+    lr_List lr_download_ctx_results(lr_DownloadCtx ctx);  // Return reference to list of lr_DownloadResults
+
 ## TODO (after this big rewrite)
 - Rename lr_CurlTargetList -> lr_DownloadTargets
 - Replace other internal lists by lr_List
