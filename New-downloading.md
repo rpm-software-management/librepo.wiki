@@ -1,3 +1,15 @@
+### New callback type
+
+    int (user_data, total_to_download, downloaded, list_of_transfers);
+
+Item in list of transfers will contain:
+* URL
+* (?) Remote filename of downloaded file
+* Size of file
+* Downloaded size
+* (?) Average download speed
+* (?) Elapsed time
+
 ### List of targets to download (new lr_CurlTargetList):
 
 * URL (relative or absolute)
