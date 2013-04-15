@@ -5,6 +5,12 @@
 
 Solution:
 * Keep internal representation of mirrorlist separeted from the main internal mirrorlist. When user change LRO_MIRRORLIST, regenerate its internal representation and then regenerate main mirrorlist. If user change only LRO_URL, regenerate main mirrorlist only. Main mirrorlist (re)generation = LRO_URL + internal mirrorlist.
+* LRI_MIRRORS - presents only content of mirrorlist and not the content of main internal mirrorlist.
+
+### New public python interface of the mirrorlist:
+
+    h.mirrors - getter - Internal  (without LRO_URL)
+    h.mirrors - setter - [ url1, url2, ... ]
 
 ## New callback with info about single downloads
 
