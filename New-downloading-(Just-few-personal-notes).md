@@ -6,6 +6,7 @@
 Solution:
 * Keep internal representation of mirrorlist separeted from the main internal mirrorlist. When user change LRO_MIRRORLIST, regenerate its internal representation and then regenerate main mirrorlist. If user change only LRO_URL, regenerate main mirrorlist only. Main mirrorlist (re)generation = LRO_URL + internal mirrorlist.
 * LRI_MIRRORS - presents only content of mirrorlist and not the content of main internal mirrorlist.
+* Mirrorlist of local repositories will be loaded automatically. But to the internal mirrorlist it would be included only if the LRO_MIRRORLIST will used!
 
 ### New public python interface of the mirrorlist:
 
