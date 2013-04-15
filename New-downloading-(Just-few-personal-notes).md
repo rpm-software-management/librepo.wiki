@@ -1,10 +1,10 @@
 ### New internal mirrorlist
 
 * **Provide support for deleting mirrors**
-* **Keep track of individual parts of main internal mirrorlist** - In current state, when user change LRO_MIRRORLIST or LRO_URL, internal mirror list is regenerated. When user have a mirrorlist with some items deleted, after regeneration these items would show up again.
+* **Keep track of individual parts of main internal mirrorlist** - In current state, when user change LRO_MIRRORLIST or LRO_URL, main internal mirror list is regenerated. When user have a mirrorlist with some items deleted, after regeneration these items would show up again.
 
 Solution:
-* Keep internal representation of mirrorlist separeted from the main internal mirrorlist. When user change LRO_MIRRORLIST, delete regenerate its internal representation and then regenerate main mirrorlist. If user change only LRO_URL, regenerate main mirrorlist only. Main mirrorlist (re)generation = LRO_URL + internal mirrorlist.
+* Keep internal representation of mirrorlist separeted from the main internal mirrorlist. When user change LRO_MIRRORLIST, regenerate its internal representation and then regenerate main mirrorlist. If user change only LRO_URL, regenerate main mirrorlist only. Main mirrorlist (re)generation = LRO_URL + internal mirrorlist.
 
 ### New callback type
 
