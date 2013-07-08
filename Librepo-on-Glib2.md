@@ -5,3 +5,24 @@ Why?
 * GLib2 provides a lot of useful stuff which could make code of the Librepo clearer and easiest to maintain.
 * GLib2 implements a lot of stuff that Librepo already implements by itself in misc module. So with glib, we could throw away a lot of stuff from this module and be more focused on what really matters (repository manipulation).
 * GLib2 is pretty lightweight in Fedora, it has only five immediate dependencies (http://tmlcoch.fedorapeople.org/glib2.png)
+
+## Proposed API changes
+
+### checksum.h
+
+From:
+
+    char *lr_checksum_fd(lr_ChecksumType type, int fd);
+    int lr_checksum_fd_cmp(lr_ChecksumType type,
+                           int fd,
+                           const char *expected,
+                           int caching);
+
+To:
+
+    char *lr_checksum_fd(lr_ChecksumType type, int fd, GError **err);
+    int lr_checksum_fd_cmp(lr_ChecksumType type,
+                           int fd,
+                           const char *expected,
+                           int caching,
+                           GError **err);
