@@ -6,7 +6,7 @@ Why?
 * GLib2 implements a lot of stuff that Librepo already implements by itself in misc module. So with glib, we could throw away a lot of stuff from this module and be more focused on what really matters (repository manipulation).
 * GLib2 is pretty lightweight in Fedora, it has only five immediate dependencies (http://tmlcoch.fedorapeople.org/glib2.png)
 
-## Proposed API changes
+## API changes
 
 ### checksum.h
 
