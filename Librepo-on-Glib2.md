@@ -26,3 +26,8 @@ To:
                            const char *expected,
                            int caching,
                            GError **err);
+
+New ``lr_checksum_fd_cmp`` return values:
+* ``-1`` Error encountered
+* ``0`` Checksums match
+* ``1`` Checksums are different
