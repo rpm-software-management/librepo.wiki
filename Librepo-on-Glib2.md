@@ -8,6 +8,12 @@ Why?
 
 ## API changes
 
+Notes:
+* Most of API changes are just a new function parameter ``GError **`` for detailed error reporting.
+ * If you don't want to use this reporting now, you could just pass NULL.
+ * If you want to see an example, how to use the new error reporting, look at the [createrepo_c wiki](https://github.com/Tojaj/createrepo_c/wiki/Createrepo_c-Error-Reporting#example-of-usage).
+ * More info about GLib2 style error reporting look at the [GLib2 documentation](https://developer.gnome.org/glib/2.34/glib-Error-Reporting.html).
+
 ### checksum.h
 
 From:
@@ -31,3 +37,8 @@ New ``lr_checksum_fd_cmp`` return values:
 * ``-1`` Error encountered
 * ``0`` Checksums match
 * ``1`` Checksums are different
+
+### gpg.h
+
+Each function received a new ``GError **`` param.
+
