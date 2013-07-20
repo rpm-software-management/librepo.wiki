@@ -44,7 +44,7 @@ Each function received a new ``GError **`` param.
 
 ### handle.h
 
-``lr_handle_perform() gets ``GError **`` parameter. New prototype looks like:
+``lr_handle_perform()`` gets ``GError **`` parameter. New prototype looks like:
 
     int lr_handle_perform(lr_Handle handle, lr_Result result, GError **err);
 
