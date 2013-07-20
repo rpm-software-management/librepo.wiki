@@ -48,7 +48,7 @@ Each function received a new ``GError **`` param.
 
     int lr_handle_perform(lr_Handle handle, lr_Result result, GError **err);
 
-This function was removed:
+These function was removed:
 
     int lr_handle_last_curl_error(lr_Handle handle);
     int lr_handle_last_curlm_error(lr_Handle handle);
