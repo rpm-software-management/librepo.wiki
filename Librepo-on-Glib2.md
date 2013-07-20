@@ -56,4 +56,17 @@ These function was removed:
     const char *lr_handle_last_curl_strerror(lr_Handle handle);
     const char *lr_handle_last_curlm_strerror(lr_Handle handle);
 
+This constants was removed:
+
+    LRI_LASTCURLERR,            /*!< (long *) */
+    LRI_LASTCURLMERR,           /*!< (long *) */
+    LRI_LASTCURLSTRERR,         /*!< (char **) */
+    LRI_LASTCURLMSTRERR,        /*!< (char **) */
+    LRI_LASTBADSTATUSCODE,      /*!< (long *) */
+
 All detailed error messages/codes/states are now reported via the ``err`` param of the ``lr_handle_perform``
+
+TODO:
+
+* Add support for GError ** to the other librepo modules
+* More detailed Python exception messages (based on GErrors)
