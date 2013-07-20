@@ -66,7 +66,7 @@ This constants was removed:
 
 All detailed error messages/codes/states are now reported via the ``err`` param of the ``lr_handle_perform``
 
-TODO:
+## TODO:
 
 * Add support for GError ** to the other librepo modules
 * More detailed Python exception messages (based on GErrors)
