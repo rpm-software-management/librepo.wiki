@@ -42,3 +42,18 @@ New ``lr_checksum_fd_cmp`` return values:
 
 Each function received a new ``GError **`` param.
 
+### handle.h
+
+``lr_handle_perform() gets ``GError **`` parameter. New prototype looks like:
+
+    int lr_handle_perform(lr_Handle handle, lr_Result result, GError **err);
+
+This function was removed:
+
+    int lr_handle_last_curl_error(lr_Handle handle);
+    int lr_handle_last_curlm_error(lr_Handle handle);
+    long lr_handle_last_bad_status_code(lr_Handle handle);
+    const char *lr_handle_last_curl_strerror(lr_Handle handle);
+    const char *lr_handle_last_curlm_strerror(lr_Handle handle);
+
+All detailed error messages/codes/states are now reported via the ``err`` param of the ``lr_handle_perform``
