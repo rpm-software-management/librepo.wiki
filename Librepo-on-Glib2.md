@@ -6,7 +6,7 @@ Why?
 * GLib2 implements a lot of stuff that Librepo already implements by itself in misc module. So with glib, we could throw away a lot of stuff from this module and be more focused on what really matters (repository manipulation).
 * GLib2 is pretty lightweight in Fedora, it has only five immediate dependencies (http://tmlcoch.fedorapeople.org/glib2.png)
 
-## API changes
+## C API changes
 
 Notes:
 * Most of API changes are just a new function parameter ``GError **`` for detailed error reporting.
@@ -65,6 +65,38 @@ This constants was removed:
     LRI_LASTBADSTATUSCODE,      /*!< (long *) */
 
 All detailed error messages/codes/states are now reported via the ``err`` param of the ``lr_handle_perform``
+
+## Python API changes
+
+Removed constants:
+
+    LRI_LASTCURLERR
+    LRI_LASTCURLMERR
+    LRI_LASTCURLSTRERR
+    LRI_LASTCURLMSTRERR
+    LRI_LASTBADSTATUSCODE
+
+NEW - Debug handler:
+
+Example of usage:
+
+    import librepo
+
+    def debug_function(msg, userdata):
+        userdata["counter"] += 1
+        print msg
+
+    user_data = { 'counter': 0 }
+    librepo.set_debug_log_handler(debug_function, user_data)
+
+Note: the user_data param is optional and could be omitted:
+
+    import librepo
+
+    def debug_function(msg, _):
+        print msg
+
+    librepo.set_debug_log_handler(debug_function)
 
 ## TODO:
 
