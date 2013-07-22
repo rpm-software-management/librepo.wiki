@@ -1,3 +1,5 @@
+[API changes in 0.0.6](https://github.com/Tojaj/librepo/wiki/Librepo-on-Glib2-%28API-changes-in-0.0.6%29)
+
 ## Some useful links:
 
 * Python documentation: http://tojaj.github.com/librepo/
