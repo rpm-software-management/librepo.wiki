@@ -1,6 +1,6 @@
 Starting today (8.7.2013), Librepo is being migrated to the [GLib2 library](https://developer.gnome.org/glib).
 
-Why?
+**Why?**
 * GLib2 library is already widely used in most Linux systems and it is almost crucial part of a lot of distros.
 * GLib2 provides a lot of useful stuff which could make code of the Librepo clearer and easiest to maintain.
 * GLib2 implements a lot of stuff that Librepo already implements by itself in misc module. So with glib, we could throw away a lot of stuff from this module and be more focused on what really matters (repository manipulation).
@@ -8,7 +8,7 @@ Why?
 
 ## C API changes
 
-Notes:
+**Notes:**
 * Most of API changes are just a new function parameter ``GError **`` for detailed error reporting.
  * If you don't want to use this reporting now, you could just pass NULL.
  * If you want to see an example, how to use the new error reporting, look at the [createrepo_c wiki](https://github.com/Tojaj/createrepo_c/wiki/Createrepo_c-Error-Reporting#example-of-usage).
