@@ -149,6 +149,92 @@ To:
     int lr_mirrorlist_parse_file(lr_Mirrorlist *mirrorlist, int fd, GError **err);
     void lr_mirrorlist_free(lr_Mirrorlist *mirrorlist);
 
+### repomd.h
+
+This types was are structures since now, instead of pointers to structures:
+
+* ``lr_YumDistroTag`` (instead of type ``struct _lr_YumDistroTag``)
+* ``lr_YumRepoMdRecord`` (instead of type ``struct _lr_YumRepoMdRecord``)
+* ``lr_YumRepoMd`` (instead of type ``struct _lr_YumRepoMd``)
+
+Changed types:
+
+    struct _lr_YumRepoMdRecord {
+        char *type;                 /*!< Type of record (e.g. "primary") */
+        char *location_href;        /*!< Location href attribute */
+        char *location_base;        /*!< Location base attribute */
+        char *checksum;             /*!< Checksum value */
+        char *checksum_type;        /*!< Type of checksum */
+        char *checksum_open;        /*!< Checksum of uncompressed file */
+        char *checksum_open_type;   /*!< Type of checksum of uncompressed file */
+        long timestamp;             /*!< File timestamp */
+        long size;                  /*!< File size */
+        long size_open;             /*!< Size of uncompressed file */
+        int db_version;             /*!< Version of database */
+    };
+
+    struct _lr_YumRepoMd {
+        char *revision; /*!< Revision string*/
+        char **repo_tags; /*!< List of repo tags */
+        lr_YumDistroTag *distro_tags; /*!< List of distro tags */
+        char **content_tags; /*!< List of content tags */
+        lr_YumRepoMdRecord *records; /*!< List of repomd records */
+    
+        int nort; /*!< Number of repo tags */
+        int nodt; /*!< Number of distro tags */
+        int noct; /*!< Number of content tags */
+        int nor; /*!< Number of records */
+    };
+
+To:
+
+    typedef struct {
+        char *type;                 /*!< Type of record (e.g. "primary") */
+        char *location_href;        /*!< Location href attribute */
+        char *location_base;        /*!< Location base attribute */
+        char *checksum;             /*!< Checksum value */
+        char *checksum_type;        /*!< Type of checksum */
+        char *checksum_open;        /*!< Checksum of uncompressed file */
+        char *checksum_open_type;   /*!< Type of checksum of uncompressed file */
+        gint64 timestamp;           /*!< File timestamp */
+        gint64 size;                /*!< File size */
+        gint64 size_open;           /*!< Size of uncompressed file */
+        int db_version;             /*!< Version of database */
+
+        GStringChunk *chunk;        /*!< String chunk */
+    } lr_YumRepoMdRecord;
+
+    typedef struct {
+        char *revision;         /*!< Revision string*/
+        char *repoid;           /*!< RepoId */
+        char *repoid_type;      /*!< RepoId type ("sha256", ...) */
+        GSList *repo_tags;      /*!< List of strings */
+        GSList *content_tags;   /*!< List of strings */
+        GSList *distro_tags;    /*!< List of lr_YumDistroTag* */
+        GSList *records;        /*!< List with lr_YumRepoMdRecords */
+    
+        GStringChunk *chunk;    /*!< String chunk for repomd strings
+                                     (Note: lr_YumRepomdRecord strings are stored
+                                     in lr_YumRepomdRecord->chunk) */
+    } lr_YumRepoMd;
+
+Function prototypes changed from:
+
+    lr_YumRepoMd lr_yum_repomd_init();
+    void lr_yum_repomd_clear(lr_YumRepoMd repomd);
+    void lr_yum_repomd_free(lr_YumRepoMd repomd);
+    int lr_yum_repomd_parse_file(lr_YumRepoMd repomd, int fd);
+    lr_YumRepoMdRecord lr_yum_repomd_get_record(lr_YumRepoMd repomd,
+                                                const char *type);
+
+To:
+
+    lr_YumRepoMd *lr_yum_repomd_init();
+    void lr_yum_repomd_clear(lr_YumRepoMd *repomd);
+    void lr_yum_repomd_free(lr_YumRepoMd *repomd);
+    int lr_yum_repomd_parse_file(lr_YumRepoMd *repomd, int fd, GError **err);
+    lr_YumRepoMdRecord *lr_yum_repomd_get_record(lr_YumRepoMd *repomd, const char *type);
+
 ## Python API changes
 
 ### Removed constants:
