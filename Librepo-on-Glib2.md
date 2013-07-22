@@ -68,7 +68,7 @@ All detailed error messages/codes/states are now reported via the ``err`` param 
 
 ## Python API changes
 
-Removed constants:
+### Removed constants:
 
     LRI_LASTCURLERR
     LRI_LASTCURLMERR
@@ -76,7 +76,7 @@ Removed constants:
     LRI_LASTCURLMSTRERR
     LRI_LASTBADSTATUSCODE
 
-NEW - Debug handler:
+### NEW - Debug handler:
 
 Example of usage:
 
