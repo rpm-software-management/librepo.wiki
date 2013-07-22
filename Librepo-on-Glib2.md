@@ -16,6 +16,8 @@ Notes:
 
 ### checksum.h
 
+Removed obsolete ``CHECKSUM_MD2``
+
 From:
 
     char *lr_checksum_fd(lr_ChecksumType type, int fd);
@@ -69,6 +71,8 @@ All detailed error messages/codes/states are now reported via the ``err`` param 
 ## Python API changes
 
 ### Removed constants:
+
+    CHECKSUM_MD2
 
     LRI_LASTCURLERR
     LRI_LASTCURLMERR
