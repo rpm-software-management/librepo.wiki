@@ -18,7 +18,7 @@ Notes:
 
 Removed obsolete ``CHECKSUM_MD2``
 
-From:
+Function prototypes changed from:
 
     char *lr_checksum_fd(lr_ChecksumType type, int fd);
     int lr_checksum_fd_cmp(lr_ChecksumType type,
@@ -67,6 +67,55 @@ This constants was removed:
     LRI_LASTBADSTATUSCODE,      /*!< (long *) */
 
 All detailed error messages/codes/states are now reported via the ``err`` param of the ``lr_handle_perform``
+
+### metalink.h
+
+This types was are structures since now, instead of pointers to structures:
+
+* ``lr_MetalinkHash`` (instead of type ``struct _lr_MetalinkHash``)
+* ``lr_MetalinkUrl`` (instead of type ``struct _lr_MetalinkUrl``)
+* ``lr_Metalink`` (instead of type ``struct _lr_Metalink``)
+
+Changed types:
+
+    struct _lr_Metalink {
+        char *filename; /*!< Filename */
+        long timestamp; /*!< File timestamp */
+        long size; /*!< File size */
+        lr_MetalinkHash *hashes; /*!< File checksum list (could be NULL) */
+        lr_MetalinkUrl *urls; /*!< Mirrors url list (could be NULL) */
+    
+        int noh; /*!< Number of hashes */
+        int nou; /*!< Number of urls */
+        int loh; /*!< Length of hashes list (allocated len) */
+        int lou; /*!< Length urls list (allocated len) */
+    };
+
+To:
+
+    typedef struct {
+        char *filename; /*!< Filename */
+        long timestamp; /*!< File timestamp */
+        long size;      /*!< File size */
+        GSList *hashes; /*!< List of pointers to lr_MetalinkHashes (could be NULL) */
+        GSList *urls;   /*!< List of pointers to lr_MetalinkUrls (could be NULL) */
+    } lr_Metalink;
+
+Function prototypes changed from:
+
+    lr_Metalink lr_metalink_init();
+    int lr_metalink_parse_file(lr_Metalink metalink, int fd, const char *filename);
+    void lr_metalink_free(lr_Metalink metalink);
+
+To:
+
+    lr_Metalink *lr_metalink_init();
+    int lr_metalink_parse_file(lr_Metalink *metalink,
+                               int fd,
+                               const char *filename,
+                               GError **err);
+    void lr_metalink_free(lr_Metalink *metalink);
+
 
 ## Python API changes
 
