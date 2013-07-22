@@ -76,7 +76,7 @@ This types was are structures since now, instead of pointers to structures:
 * ``lr_MetalinkUrl`` (instead of type ``struct _lr_MetalinkUrl``)
 * ``lr_Metalink`` (instead of type ``struct _lr_Metalink``)
 
-Changed types:
+Changed type:
 
     struct _lr_Metalink {
         char *filename; /*!< Filename */
@@ -116,6 +116,38 @@ To:
                                GError **err);
     void lr_metalink_free(lr_Metalink *metalink);
 
+
+### mirorlist.h
+
+This types was are structures since now, instead of pointers to structures:
+
+* ``lr_Mirrorlist`` (instead of type ``struct _lr_Mirrorlist``)
+
+Changed type:
+
+    struct _lr_Mirrorlist {
+        char **urls;    /*!< List of URLs, could be NULL */
+        int nou;        /*!< Number of urls */
+        int lou;        /*!< Lenght of urls list (items allocated) */
+    };
+
+To:
+
+    typedef struct {
+        GSList *urls;    /*!< List URLs (char *), could be NULL */
+    } lr_Mirrorlist;
+
+Function prototypes changed from:
+
+    lr_Mirrorlist lr_mirrorlist_init();
+    int lr_mirrorlist_parse_file(lr_Mirrorlist mirrorlist, int fd);
+    void lr_mirrorlist_free(lr_Mirrorlist mirrorlist);
+
+To:
+
+    lr_Mirrorlist *lr_mirrorlist_init();
+    int lr_mirrorlist_parse_file(lr_Mirrorlist *mirrorlist, int fd, GError **err);
+    void lr_mirrorlist_free(lr_Mirrorlist *mirrorlist);
 
 ## Python API changes
 
