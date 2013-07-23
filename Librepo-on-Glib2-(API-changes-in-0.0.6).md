@@ -264,6 +264,26 @@ To:
     int lr_repoutil_yum_check_repo(const char *path, GError **err);
     int lr_repoutil_yum_parse_repomd(const char *path, lr_YumRepoMd *repomd, GError **err);
 
+### result.h
+
+This types was are structures since now, instead of pointers to structures:
+
+* ``lr_Result`` (instead of type ``struct _lr_Result``)
+
+Function prototypes changed from:
+
+    lr_Result lr_result_init();
+    void lr_result_clear(lr_Result result);
+    void lr_result_free(lr_Result result);
+    int lr_result_getinfo(lr_Result result, lr_ResultInfoOption option, ...);
+
+To:
+
+    lr_Result *lr_result_init();
+    void lr_result_clear(lr_Result *result);
+    void lr_result_free(lr_Result *result);
+    int lr_result_getinfo(lr_Result *result, lr_ResultInfoOption option, ...);
+
 ## Python API changes
 
 ### Removed constants:
