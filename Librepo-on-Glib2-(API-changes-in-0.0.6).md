@@ -159,6 +159,11 @@ This types was are structures since now, instead of pointers to structures:
 
 Changed types:
 
+    typedef struct {
+        char *cpeid;    /*!< Tag cpeid value or NULL. */
+        char *value;    /*!< Tag value. */
+    } lr_YumDistroTag;
+
     struct _lr_YumRepoMdRecord {
         char *type;                 /*!< Type of record (e.g. "primary") */
         char *location_href;        /*!< Location href attribute */
@@ -187,6 +192,11 @@ Changed types:
     };
 
 To:
+
+    typedef struct {
+        char *cpeid;    /*!< Tag cpeid value or NULL. */
+        char *tag;      /*!< Tag value. */
+    } lr_YumDistroTag;
 
     typedef struct {
         char *type;                 /*!< Type of record (e.g. "primary") */
