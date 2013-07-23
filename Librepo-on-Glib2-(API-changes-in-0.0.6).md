@@ -46,7 +46,7 @@ Each function received a new ``GError **`` param.
 
 ### handle.h
 
-This types was are structures since now, instead of pointers to structures:
+This types are structures since now, instead of pointers to structures:
 
 * ``lr_Handle`` (instead of type ``struct _lr_Handle``)
 
@@ -91,7 +91,7 @@ All detailed error messages/codes/states are now reported via the ``err`` param 
 
 ### metalink.h
 
-This types was are structures since now, instead of pointers to structures:
+This types are structures since now, instead of pointers to structures:
 
 * ``lr_MetalinkHash`` (instead of type ``struct _lr_MetalinkHash``)
 * ``lr_MetalinkUrl`` (instead of type ``struct _lr_MetalinkUrl``)
@@ -140,7 +140,7 @@ To:
 
 ### mirorlist.h
 
-This types was are structures since now, instead of pointers to structures:
+This types are structures since now, instead of pointers to structures:
 
 * ``lr_Mirrorlist`` (instead of type ``struct _lr_Mirrorlist``)
 
@@ -172,7 +172,7 @@ To:
 
 ### repomd.h
 
-This types was are structures since now, instead of pointers to structures:
+This types are structures since now, instead of pointers to structures:
 
 * ``lr_YumDistroTag`` (instead of type ``struct _lr_YumDistroTag``)
 * ``lr_YumRepoMdRecord`` (instead of type ``struct _lr_YumRepoMdRecord``)
@@ -292,7 +292,7 @@ To:
 
 ### result.h
 
-This types was are structures since now, instead of pointers to structures:
+This types are structures since now, instead of pointers to structures:
 
 * ``lr_Result`` (instead of type ``struct _lr_Result``)
 
@@ -334,7 +334,7 @@ Removed functions:
 
 ### yum.h
 
-This types was are structures since now, instead of pointers to structures:
+This types are structures since now, instead of pointers to structures:
 
 * ``lr_YumRepo`` (instead of type ``struct _lr_YumRepo``)
 
