@@ -262,7 +262,7 @@ Function prototypes changed from:
 To:
 
     int lr_repoutil_yum_check_repo(const char *path, GError **err);
-    int lr_repoutil_yum_parse_repomd(const char *path, lr_YumRepoMd repomd, GError **err);
+    int lr_repoutil_yum_parse_repomd(const char *path, lr_YumRepoMd *repomd, GError **err);
 
 ## Python API changes
 
