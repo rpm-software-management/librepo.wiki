@@ -230,7 +230,12 @@ To:
 
     lr_YumRepoMd *lr_yum_repomd_init();
     void lr_yum_repomd_free(lr_YumRepoMd *repomd);
-    int lr_yum_repomd_parse_file(lr_YumRepoMd *repomd, int fd, GError **err);
+    int
+    lr_yum_repomd_parse_file(lr_YumRepoMd *repomd,
+                             int fd,
+                             lr_XmlParserWarningCb warningcb,
+                             void *warningcb_data,
+                             GError **err)
     lr_YumRepoMdRecord *lr_yum_repomd_get_record(lr_YumRepoMd *repomd, const char *type);
 
 Removed functions:
