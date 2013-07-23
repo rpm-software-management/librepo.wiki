@@ -254,6 +254,11 @@ Removed functions:
 
 ### repoutil_yum.h
 
+New function:
+
+    double lr_yum_repomd_get_age(lr_Result *r);
+    // Moved from the yum.h module
+
 Function prototypes changed from:
 
     int lr_repoutil_yum_check_repo(const char *path);
@@ -308,16 +313,30 @@ Removed functions:
 
 ### yum.h
 
+This types was are structures since now, instead of pointers to structures:
+
+* ``lr_YumRepo`` (instead of type ``struct _lr_YumRepo``)
+
 Function prototypes changed from:
 
     lr_YumRepo lr_yum_repo_init();
-    
+    void lr_yum_repo_free(lr_YumRepo repo);
+    const char *lr_yum_repo_path(lr_YumRepo repo, const char *type);
+    void lr_yum_repo_append(lr_YumRepo repo, const char *type, const char *path);
 
 To:
+
+    lr_YumRepo *lr_yum_repo_init();
+    void lr_yum_repo_free(lr_YumRepo *repo);
+    const char *lr_yum_repo_path(lr_YumRepo *repo, const char *type);
+    void lr_yum_repo_append(lr_YumRepo *repo, const char *type, const char *path);
 
 Removed functions:
 
     void lr_yum_repo_clear(lr_YumRepo repo);
+    
+    double lr_yum_repomd_get_age(lr_Result *r);
+    // Moved to the repoutil_yum.h module!
 
 ## Python API changes
 
