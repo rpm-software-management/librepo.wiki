@@ -46,9 +46,30 @@ Each function received a new ``GError **`` param.
 
 ### handle.h
 
+This types was are structures since now, instead of pointers to structures:
+
+* ``lr_Handle`` (instead of type ``struct _lr_Handle``)
+
 ``lr_handle_perform()`` gets ``GError **`` parameter. New prototype looks like:
 
     int lr_handle_perform(lr_Handle handle, lr_Result result, GError **err);
+
+
+Function prototypes changed from:
+
+    lr_Handle lr_handle_init();
+    void lr_handle_free(lr_Handle handle);
+    int lr_handle_setopt(lr_Handle handle, lr_HandleOption option, ...);
+    int lr_handle_getinfo(lr_Handle handle, lr_HandleOption option, ...);
+    int lr_handle_perform(lr_Handle handle, lr_Result *result, GError **err);
+
+To:
+
+    lr_Handle *lr_handle_init();
+    void lr_handle_free(lr_Handle *handle);
+    int lr_handle_setopt(lr_Handle *handle, lr_HandleOption option, ...);
+    int lr_handle_getinfo(lr_Handle *handle, lr_HandleOption option, ...);
+    int lr_handle_perform(lr_Handle *handle, lr_Result *result, GError **err);
 
 These function was removed:
 
