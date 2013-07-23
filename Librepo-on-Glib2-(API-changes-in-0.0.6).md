@@ -317,6 +317,34 @@ This types was are structures since now, instead of pointers to structures:
 
 * ``lr_YumRepo`` (instead of type ``struct _lr_YumRepo``)
 
+Changed types:
+
+    struct _lr_YumRepo {
+        int nop;                /*!< Number of paths */
+        lr_YumRepoPath **paths; /*!< Paths to repo files */
+    
+        char *repomd;           /*!< Path to repomd.xml */
+        char *url;              /*!< URL from where repo was downloaded */
+        char *destdir;          /*!< Local path to the repo */
+        char *signature;        /*!< Path to signature if available and
+                                     signature was downloaded (GPG check
+                                     was enabled during repo downloading) */
+        char *mirrorlist;       /*!< Mirrolist file */
+    };
+
+To:
+
+    typedef struct {
+        GSList *paths;      /*!< Paths to repo files. List of lr_YumRepoPath*s */
+        char *repomd;       /*!< Path to repomd.xml */
+        char *url;          /*!< URL from where repo was downloaded */
+        char *destdir;      /*!< Local path to the repo */
+        char *signature;    /*!< Path to signature if available and
+                                 signature was downloaded (GPG check
+                                 was enabled during repo downloading) */
+        char *mirrorlist;   /*!< Mirrolist file */
+    } lr_YumRepo;
+
 Function prototypes changed from:
 
     lr_YumRepo lr_yum_repo_init();
