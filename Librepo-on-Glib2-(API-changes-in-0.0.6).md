@@ -234,6 +234,7 @@ To:
     lr_YumRepoMdRecord *lr_yum_repomd_get_record(lr_YumRepoMd *repomd, const char *type);
 
 Removed functions:
+
     void lr_yum_repomd_clear(lr_YumRepoMd repomd);
 
 ## Python API changes
