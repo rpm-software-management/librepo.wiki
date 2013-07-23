@@ -284,6 +284,41 @@ To:
     void lr_result_free(lr_Result *result);
     int lr_result_getinfo(lr_Result *result, lr_ResultInfoOption option, ...);
 
+### util.h
+
+Removed functions:
+
+    int lr_vasprintf(char **strp, const char *format, va_list va)
+    // Use g_vasprintf() or g_strdup_vprintf() instead
+
+    int lr_asprintf(char **strp, const char *format, ...)
+    // Use g_strdup_printf() instead
+
+    int lr_ends_with(const char *str, const char *suffix)
+    // Use g_str_has_suffix() instead
+
+    char *lr_strconcat(const char *str, ...)
+    // Use g_strconcat() instead
+
+    char *lr_strndup(const char *str, size_t n);
+    // Use g_strndup() instead
+
+    char *lr_strdup(const char *str);
+    // Use g_strdup() instead
+
+### yum.h
+
+Function prototypes changed from:
+
+    lr_YumRepo lr_yum_repo_init();
+    
+
+To:
+
+Removed functions:
+
+    void lr_yum_repo_clear(lr_YumRepo repo);
+
 ## Python API changes
 
 ### Removed constants:
