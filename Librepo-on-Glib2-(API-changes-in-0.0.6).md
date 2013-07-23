@@ -1,22 +1,22 @@
 Starting today (8.7.2013), Librepo is being migrated to the [GLib2 library](https://developer.gnome.org/glib).
 
 **Why?**
-* GLib2 library is already widely used in most Linux systems and it is almost crucial part of a lot of distros.
-* GLib2 provides a lot of useful stuff which could make code of the Librepo clearer and easiest to maintain.
-* GLib2 implements a lot of stuff that Librepo already implements by itself in misc module. So with glib, we could throw away a lot of stuff from this module and be more focused on what really matters (repository manipulation).
-* GLib2 is pretty lightweight in Fedora, it has only five immediate dependencies (http://tmlcoch.fedorapeople.org/glib2.png)
+* GLib2 library is already widely used in most Linux systems and it is almost crucial part in big number of distros.
+* GLib2 provides a lot of useful stuff which could make code of the Librepo clearer and thus easiest to maintain.
+* GLib2 implements a lot of stuff that Librepo have to implements by itself in util module. So with glib, we could throw away a lot of stuff from util module and be more focused on things that really matters.
+* GLib2 is pretty lightweight in Fedora, it has only five immediate dependencies ([Dependency graph in Fedora 17](http://tmlcoch.fedorapeople.org/glib2.png))
 
 ## C API changes
 
 **Notes:**
-* Most of API changes are just a new function parameter ``GError **`` for detailed error reporting.
- * If you don't want to use this reporting now, you could just pass NULL.
+* Most of the API changes are just a new function parameters ``GError **`` for detailed error reporting.
+ * If you don't want to use this reporting - just pass NULL.
  * If you want to see an example, how to use the new error reporting, look at the [createrepo_c wiki](https://github.com/Tojaj/createrepo_c/wiki/Createrepo_c-Error-Reporting#example-of-usage).
  * More info about GLib2 style error reporting look at the [GLib2 documentation](https://developer.gnome.org/glib/2.34/glib-Error-Reporting.html).
 
 ### checksum.h
 
-Removed obsolete ``CHECKSUM_MD2``
+Removed support for obsolete MD2 checksum - Removed ``CHECKSUM_MD2`` constant
 
 Function prototypes changed from:
 
@@ -35,7 +35,7 @@ To:
                            int caching,
                            GError **err);
 
-New ``lr_checksum_fd_cmp`` return values:
+``lr_checksum_fd_cmp`` return values are changed to:
 * ``-1`` Error encountered
 * ``0`` Checksums match
 * ``1`` Checksums are different
@@ -46,7 +46,7 @@ Each function received a new ``GError **`` param.
 
 ### handle.h
 
-This types are structures since now, instead of pointers to structures:
+This types are structures (instead of pointers to structures) since now:
 
 * ``lr_Handle`` (instead of type ``struct _lr_Handle``)
 
@@ -91,7 +91,7 @@ All detailed error messages/codes/states are now reported via the ``err`` param 
 
 ### metalink.h
 
-This types are structures since now, instead of pointers to structures:
+This types are structures (instead of pointers to structures) since now:
 
 * ``lr_MetalinkHash`` (instead of type ``struct _lr_MetalinkHash``)
 * ``lr_MetalinkUrl`` (instead of type ``struct _lr_MetalinkUrl``)
@@ -140,7 +140,7 @@ To:
 
 ### mirorlist.h
 
-This types are structures since now, instead of pointers to structures:
+This types are structures (instead of pointers to structures) since now:
 
 * ``lr_Mirrorlist`` (instead of type ``struct _lr_Mirrorlist``)
 
@@ -172,7 +172,7 @@ To:
 
 ### repomd.h
 
-This types are structures since now, instead of pointers to structures:
+This types are structures (instead of pointers to structures) since now:
 
 * ``lr_YumDistroTag`` (instead of type ``struct _lr_YumDistroTag``)
 * ``lr_YumRepoMdRecord`` (instead of type ``struct _lr_YumRepoMdRecord``)
@@ -292,7 +292,7 @@ To:
 
 ### result.h
 
-This types are structures since now, instead of pointers to structures:
+This types are structures (instead of pointers to structures) since now:
 
 * ``lr_Result`` (instead of type ``struct _lr_Result``)
 
@@ -334,7 +334,7 @@ Removed functions:
 
 ### yum.h
 
-This types are structures since now, instead of pointers to structures:
+This types are structures (instead of pointers to structures) since now:
 
 * ``lr_YumRepo`` (instead of type ``struct _lr_YumRepo``)
 
