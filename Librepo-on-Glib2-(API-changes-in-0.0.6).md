@@ -404,8 +404,6 @@ The cases are:
 * **MemoryError** for error code: LRE_MEMORY
 * **ValueError** for error codes: LRE_BADFUNCARG, LRE_BADOPTARG
 
-This standard errors have as argument a tuple with four elements! (Last element is None)
-
 ### New exception tuple
 
 The old one tuple:
@@ -415,11 +413,6 @@ The old one tuple:
 is replaced by:
 
     (return code - INT, detailed error message - STR, general error message based on return code - STR)
-    for LibrepoException and by:
-    (return code - INT, detailed error message - STR, general error message based on return code - STR, None - NONE)
-    for standard python exceptions like IOError, MemoryError, etc.
-    (Because the IOError takes tuples that has number of elements <= 3 as IOError params and first item of the tuple uses as errno identifier. As you probably thought, the librepo error codes and the errno codes are not compatible. So prevent a confusion, we have to use tuple with 4 arguments for standard python errors)
-
 
 ### Removed constants:
 
