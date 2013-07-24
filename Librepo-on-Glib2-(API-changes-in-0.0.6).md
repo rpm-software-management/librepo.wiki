@@ -452,8 +452,3 @@ Note: the user_data param is optional and could be omitted:
         print msg
 
     librepo.set_debug_log_handler(debug_function)
-
-## TODO:
-
-* Add support for GError ** to the other librepo modules
-* More detailed Python exception messages (based on GErrors)
