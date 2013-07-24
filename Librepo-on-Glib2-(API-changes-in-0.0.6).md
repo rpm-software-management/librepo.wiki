@@ -395,6 +395,17 @@ Removed functions:
 
 ## Python API changes
 
+### Support standard exceptions
+
+Librepo now returns (in certain cases) standard python exceptions instead of LibrepoException.
+The cases are:
+
+* **IOError** for error codes: LRE_IO, LRE_CANNOTCREATEDIR, LRE_CANNOTCREATETMP
+* **MemoryError** for error code: LRE_MEMORY
+* **ValueError** for error codes: LRE_BADFUNCARG, LRE_BADOPTARG
+
+This standard errors have as argument a tuple with four elements! (Last element is None)
+
 ### New exception tuple
 
 The old one tuple:
