@@ -397,11 +397,11 @@ Removed functions:
 
 ### New exception tuple
 
-Old one:
+The old one tuple:
 
     (return code, error message, extra information)
 
-Is replaced by:
+is replaced by:
 
     (return code, detailed error message, general error message based on return code)
 
