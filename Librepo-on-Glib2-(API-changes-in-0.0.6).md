@@ -399,11 +399,11 @@ Removed functions:
 
 The old one tuple:
 
-    (return code, error message, extra information)
+    (return code - INT, error message - STR, extra information - ???)
 
 is replaced by:
 
-    (return code, detailed error message, general error message based on return code)
+    (return code - INT, detailed error message - STR, general error message based on return code - STR)
 
 ### Removed constants:
 
