@@ -89,6 +89,12 @@ This constants was removed:
 
 All detailed error messages/codes/states are now reported via the ``err`` param of the ``lr_handle_perform``
 
+**Changed return values for LRI_* options that return a NULL-terminated array of strings.**
+
+In previous librepo versions LRI_YUMDLIST and LRI_YUMBLIST return value shouldn't be modified and LRI_MIRRORS should be free only returned array and not a items.
+I find this behavior confusing, so I changed it. Now All LRI* options (the mentioned: LRI_YUMDLIST, LRI_YUMBLIST and LRI_MIRRORS) still returns a NULL-terminated array of strings, this array is completely allocated! So the returned value have to be freed completely (each string and whole array). You could use a librepo ``g_strfreev()``.
+
+
 ### metalink.h
 
 This types are structures (instead of pointers to structures) since now:
