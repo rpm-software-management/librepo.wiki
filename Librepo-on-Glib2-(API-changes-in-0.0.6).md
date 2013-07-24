@@ -279,6 +279,11 @@ Removed functions:
 
     void lr_yum_repomd_clear(lr_YumRepoMd repomd);
 
+
+### mirorlist.h
+
+All function gets ``GError **`` param.
+
 ### repoutil_yum.h
 
 New function:
