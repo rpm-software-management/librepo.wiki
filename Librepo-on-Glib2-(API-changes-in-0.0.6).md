@@ -280,7 +280,7 @@ Removed functions:
     void lr_yum_repomd_clear(lr_YumRepoMd repomd);
 
 
-### mirorlist.h
+### package_downloader.h
 
 All function gets ``GError **`` param.
 
