@@ -395,6 +395,16 @@ Removed functions:
 
 ## Python API changes
 
+### New exception tuple
+
+Old one:
+
+    (return code, error message, extra information)
+
+Is replaced by:
+
+    (return code, detailed error message, general error message based on return code)
+
 ### Removed constants:
 
     CHECKSUM_MD2
