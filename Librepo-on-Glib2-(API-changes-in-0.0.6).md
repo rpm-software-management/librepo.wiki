@@ -10,6 +10,7 @@ Starting today (8.7.2013), Librepo is being migrated to the [GLib2 library](http
 
 **Notes:**
 * **Main API change is rename of librepo types!** Prefix of data types was changed from "lr_" to "Lr". E.g.: lr_Handle is now LrHandle. 
+* Next big change is that a lot of function that had a lr_Rc return code as a return value are switched to gboolean return value. Then the boolean return value is always FALSE if error is set, and TRUE if error is not set. (return code could be obtained from error by error->code, err message by error->message).
 * Most of the other API changes are just a new function parameters ``GError **`` for detailed error reporting.
  * If you don't want to use this reporting - just pass NULL.
  * If you want to see an example, how to use the new error reporting, look at the [createrepo_c wiki](https://github.com/Tojaj/createrepo_c/wiki/Createrepo_c-Error-Reporting#example-of-usage).
@@ -25,7 +26,7 @@ Function prototypes changed from:
     int lr_checksum_fd_cmp(lr_ChecksumType type,
                            int fd,
                            const char *expected,
-                           int caching);
+                           gboolean caching);
 
 To:
 
