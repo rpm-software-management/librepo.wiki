@@ -9,7 +9,8 @@ Starting today (8.7.2013), Librepo is being migrated to the [GLib2 library](http
 ## C API changes
 
 **Notes:**
-* Most of the API changes are just a new function parameters ``GError **`` for detailed error reporting.
+* **Main API change is rename of librepo types!** Prefix of data types was changed from "lr_" to "Lr". E.g.: lr_Handle is now LrHandle. 
+* Most of the other API changes are just a new function parameters ``GError **`` for detailed error reporting.
  * If you don't want to use this reporting - just pass NULL.
  * If you want to see an example, how to use the new error reporting, look at the [createrepo_c wiki](https://github.com/Tojaj/createrepo_c/wiki/Createrepo_c-Error-Reporting#example-of-usage).
  * More info about GLib2 style error reporting look at the [GLib2 documentation](https://developer.gnome.org/glib/2.34/glib-Error-Reporting.html).
