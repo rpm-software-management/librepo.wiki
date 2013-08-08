@@ -83,6 +83,8 @@ These function was removed:
 
 This constants was removed:
 
+    LRO_RETRIES,
+
     LRI_LASTCURLERR,            /*!< (long *) */
     LRI_LASTCURLMERR,           /*!< (long *) */
     LRI_LASTCURLSTRERR,         /*!< (char **) */
