@@ -15,6 +15,9 @@ Starting today (8.7.2013), Librepo is being migrated to the [GLib2 library](http
  * If you don't want to use this reporting - just pass NULL.
  * If you want to see an example, how to use the new error reporting, look at the [createrepo_c wiki](https://github.com/Tojaj/createrepo_c/wiki/Createrepo_c-Error-Reporting#example-of-usage).
  * More info about GLib2 style error reporting look at the [GLib2 documentation](https://developer.gnome.org/glib/2.34/glib-Error-Reporting.html).
+* LRO_URL now expect list of strings instead of string
+ * In C pass ``char *urls[] = {"url", NULL}`` instead of ``char *url = "url"``
+ * In Python pass ``["url"]`` instead of ``"url"``
 
 ### checksum.h
 
@@ -22,25 +25,21 @@ Removed support for obsolete MD2 checksum - Removed ``CHECKSUM_MD2`` constant
 
 Function prototypes changed from:
 
-    char *lr_checksum_fd(lr_ChecksumType type, int fd);
-    int lr_checksum_fd_cmp(lr_ChecksumType type,
+    char *lr_checksum_fd(LrChecksumType type, int fd);
+    int lr_checksum_fd_cmp(LrChecksumType type,
                            int fd,
                            const char *expected,
                            gboolean caching);
 
 To:
 
-    char *lr_checksum_fd(lr_ChecksumType type, int fd, GError **err);
-    int lr_checksum_fd_cmp(lr_ChecksumType type,
-                           int fd,
-                           const char *expected,
-                           int caching,
-                           GError **err);
-
-``lr_checksum_fd_cmp`` return values are changed to:
-* ``-1`` Error encountered
-* ``0`` Checksums match
-* ``1`` Checksums are different
+    char *lr_checksum_fd(LrChecksumType type, int fd, GError **err);
+    gboolean lr_checksum_fd_cmp(LrChecksumType type,
+                                int fd,
+                                const char *expected,
+                                gboolean caching,
+                                gboolean matching
+                                GError **err);
 
 ### gpg.h
 
@@ -50,12 +49,17 @@ Each function received a new ``GError **`` param.
 
 This types are structures (instead of pointers to structures) since now:
 
-* ``lr_Handle`` (instead of type ``struct _lr_Handle``)
+* ``LrHandle`` (instead of type ``struct _lr_Handle``)
 
 ``lr_handle_perform()`` gets ``GError **`` parameter. New prototype looks like:
 
-    int lr_handle_perform(lr_Handle handle, lr_Result result, GError **err);
+    int lr_handle_perform(LrHandle handle, lr_Result result, GError **err);
 
+Changed options:
+
+* LRO_URL now expect list of strings instead of string
+ * In C pass ``char *urls[] = {"url", NULL}`` instead of ``char *url = "url"``
+ * In Python pass ``["url"]`` instead of ``"url"``
 
 Function prototypes changed from:
 
@@ -67,11 +71,11 @@ Function prototypes changed from:
 
 To:
 
-    lr_Handle *lr_handle_init();
-    void lr_handle_free(lr_Handle *handle);
-    int lr_handle_setopt(lr_Handle *handle, lr_HandleOption option, ...);
-    int lr_handle_getinfo(lr_Handle *handle, lr_HandleOption option, ...);
-    int lr_handle_perform(lr_Handle *handle, lr_Result *result, GError **err);
+    LrHandle *lr_handle_init();
+    void lr_handle_free(LrHandle *handle);
+    int lr_handle_setopt(LrHandle *handle, LrHandleOption option, ...);
+    int lr_handle_getinfo(LrHandle *handle, LrHandleOption option, ...);
+    int lr_handle_perform(LrHandle *handle, LrResult *result, GError **err);
 
 These function was removed:
 
@@ -103,9 +107,9 @@ I find this behavior confusing, so I changed it. Now All LRI* options (the menti
 
 This types are structures (instead of pointers to structures) since now:
 
-* ``lr_MetalinkHash`` (instead of type ``struct _lr_MetalinkHash``)
-* ``lr_MetalinkUrl`` (instead of type ``struct _lr_MetalinkUrl``)
-* ``lr_Metalink`` (instead of type ``struct _lr_Metalink``)
+* ``LrMetalinkHash`` (instead of type ``struct _lr_MetalinkHash``)
+* ``LrMetalinkUrl`` (instead of type ``struct _lr_MetalinkUrl``)
+* ``LrMetalink`` (instead of type ``struct _lr_Metalink``)
 
 Changed type:
 
@@ -130,7 +134,7 @@ To:
         long size;      /*!< File size */
         GSList *hashes; /*!< List of pointers to lr_MetalinkHashes (could be NULL) */
         GSList *urls;   /*!< List of pointers to lr_MetalinkUrls (could be NULL) */
-    } lr_Metalink;
+    } LrMetalink;
 
 Function prototypes changed from:
 
@@ -140,12 +144,14 @@ Function prototypes changed from:
 
 To:
 
-    lr_Metalink *lr_metalink_init();
-    int lr_metalink_parse_file(lr_Metalink *metalink,
-                               int fd,
-                               const char *filename,
-                               GError **err);
-    void lr_metalink_free(lr_Metalink *metalink);
+    LrMetalink *lr_metalink_init();
+    gboolean lr_metalink_parse_file(LrMetalink *metalink,
+                                    int fd,
+                                    const char *filename,
+                                    LrXmlParserWarningCb warningcb,
+                                    void *warningcb_data,
+                                    GError **err);
+    void lr_metalink_free(LrMetalink *metalink);
 
 
 ### mirorlist.h
@@ -166,7 +172,7 @@ To:
 
     typedef struct {
         GSList *urls;    /*!< List URLs (char *), could be NULL */
-    } lr_Mirrorlist;
+    } LrMirrorlist;
 
 Function prototypes changed from:
 
@@ -176,17 +182,17 @@ Function prototypes changed from:
 
 To:
 
-    lr_Mirrorlist *lr_mirrorlist_init();
-    int lr_mirrorlist_parse_file(lr_Mirrorlist *mirrorlist, int fd, GError **err);
-    void lr_mirrorlist_free(lr_Mirrorlist *mirrorlist);
+    LrMirrorlist *lr_mirrorlist_init();
+    gboolean lr_mirrorlist_parse_file(LrMirrorlist *mirrorlist, int fd, GError **err);
+    void lr_mirrorlist_free(LrMirrorlist *mirrorlist);
 
 ### repomd.h
 
 This types are structures (instead of pointers to structures) since now:
 
-* ``lr_YumDistroTag`` (instead of type ``struct _lr_YumDistroTag``)
-* ``lr_YumRepoMdRecord`` (instead of type ``struct _lr_YumRepoMdRecord``)
-* ``lr_YumRepoMd`` (instead of type ``struct _lr_YumRepoMd``)
+* ``LrYumDistroTag`` (instead of type ``struct _lr_YumDistroTag``)
+* ``LrYumRepoMdRecord`` (instead of type ``struct _lr_YumRepoMdRecord``)
+* ``LrYumRepoMd`` (instead of type ``struct _lr_YumRepoMd``)
 
 Changed types:
 
@@ -227,7 +233,7 @@ To:
     typedef struct {
         char *cpeid;    /*!< Tag cpeid value or NULL. */
         char *tag;      /*!< Tag value. */
-    } lr_YumDistroTag;
+    } LrYumDistroTag;
 
     typedef struct {
         char *type;                 /*!< Type of record (e.g. "primary") */
@@ -243,7 +249,7 @@ To:
         int db_version;             /*!< Version of database */
 
         GStringChunk *chunk;        /*!< String chunk */
-    } lr_YumRepoMdRecord;
+    } LrYumRepoMdRecord;
 
     typedef struct {
         char *revision;         /*!< Revision string*/
@@ -257,7 +263,7 @@ To:
         GStringChunk *chunk;    /*!< String chunk for repomd strings
                                      (Note: lr_YumRepomdRecord strings are stored
                                      in lr_YumRepomdRecord->chunk) */
-    } lr_YumRepoMd;
+    } LrYumRepoMd;
 
 Function prototypes changed from:
 
@@ -269,15 +275,15 @@ Function prototypes changed from:
 
 To:
 
-    lr_YumRepoMd *lr_yum_repomd_init();
-    void lr_yum_repomd_free(lr_YumRepoMd *repomd);
-    int
-    lr_yum_repomd_parse_file(lr_YumRepoMd *repomd,
+    LrYumRepoMd *lr_yum_repomd_init();
+    void lr_yum_repomd_free(LrYumRepoMd *repomd);
+    gboolean
+    lr_yum_repomd_parse_file(LrYumRepoMd *repomd,
                              int fd,
-                             lr_XmlParserWarningCb warningcb,
+                             LrXmlParserWarningCb warningcb,
                              void *warningcb_data,
                              GError **err)
-    lr_YumRepoMdRecord *lr_yum_repomd_get_record(lr_YumRepoMd *repomd, const char *type);
+    LrYumRepoMdRecord *lr_yum_repomd_get_record(LrYumRepoMd *repomd, const char *type);
 
 Removed functions:
 
@@ -309,7 +315,7 @@ To:
 
 This types are structures (instead of pointers to structures) since now:
 
-* ``lr_Result`` (instead of type ``struct _lr_Result``)
+* ``LrResult`` (instead of type ``struct _lr_Result``)
 
 Function prototypes changed from:
 
@@ -320,10 +326,10 @@ Function prototypes changed from:
 
 To:
 
-    lr_Result *lr_result_init();
-    void lr_result_clear(lr_Result *result);
-    void lr_result_free(lr_Result *result);
-    int lr_result_getinfo(lr_Result *result, lr_ResultInfoOption option, ...);
+    LrResult *lr_result_init();
+    void lr_result_clear(LrResult *result);
+    void lr_result_free(LrResult *result);
+    int lr_result_getinfo(LrResult *result, LrResultInfoOption option, ...);
 
 ### util.h
 
@@ -351,7 +357,7 @@ Removed functions:
 
 This types are structures (instead of pointers to structures) since now:
 
-* ``lr_YumRepo`` (instead of type ``struct _lr_YumRepo``)
+* ``LrYumRepo`` (instead of type ``struct _lr_YumRepo``)
 
 Changed types:
 
@@ -379,7 +385,7 @@ To:
                                  signature was downloaded (GPG check
                                  was enabled during repo downloading) */
         char *mirrorlist;   /*!< Mirrolist file */
-    } lr_YumRepo;
+    } LrYumRepo;
 
 Function prototypes changed from:
 
@@ -390,15 +396,15 @@ Function prototypes changed from:
 
 To:
 
-    lr_YumRepo *lr_yum_repo_init();
-    void lr_yum_repo_free(lr_YumRepo *repo);
-    const char *lr_yum_repo_path(lr_YumRepo *repo, const char *type);
-    void lr_yum_repo_append(lr_YumRepo *repo, const char *type, const char *path);
+    LrYumRepo *lr_yum_repo_init();
+    void lr_yum_repo_free(LrYumRepo *repo);
 
 Removed functions:
 
     void lr_yum_repo_clear(lr_YumRepo repo);
-    
+    const char *lr_yum_repo_path(lr_YumRepo *repo, const char *type);
+    void lr_yum_repo_append(lr_YumRepo *repo, const char *type, const char *path);    
+
     double lr_yum_repomd_get_age(lr_Result *r);
     // Moved to the repoutil_yum.h module!
 
