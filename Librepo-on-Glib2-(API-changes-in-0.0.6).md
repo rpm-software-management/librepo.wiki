@@ -423,11 +423,11 @@ The cases are:
 
 The old one tuple:
 
-    (return code - INT, error message - STR, extra information - ???)
+    (return code - INT, general error message based on the return code - STR, extra information - ???)
 
 is replaced by:
 
-    (return code - INT, detailed error message - STR, general error message based on return code - STR)
+    (return code - INT, detailed error message - STR, general error message based on the return code - STR)
 
 ### Removed constants:
 
