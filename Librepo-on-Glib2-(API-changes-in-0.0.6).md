@@ -15,7 +15,8 @@ Starting today (8.7.2013), Librepo is being migrated to the [GLib2 library](http
  * If you don't want to use this reporting - just pass NULL.
  * If you want to see an example, how to use the new error reporting, look at the [createrepo_c wiki](https://github.com/Tojaj/createrepo_c/wiki/Createrepo_c-Error-Reporting#example-of-usage).
  * More info about GLib2 style error reporting look at the [GLib2 documentation](https://developer.gnome.org/glib/2.34/glib-Error-Reporting.html).
-* LRO_URL now expect list of strings instead of string
+* LRO_URL removed, use LRO_URLS instead
+* LRO_URLS expect list of strings instead of string
  * In C pass ``char *urls[] = {"url", NULL}`` instead of ``char *url = "url"``
  * In Python pass ``["url"]`` instead of ``"url"``
 
@@ -57,7 +58,8 @@ This types are structures (instead of pointers to structures) since now:
 
 Changed options:
 
-* LRO_URL now expect list of strings instead of string
+* LRO_URL removed, use LRO_URLS instead
+* LRO_URLS expect list of strings instead of string
  * In C pass ``char *urls[] = {"url", NULL}`` instead of ``char *url = "url"``
  * In Python pass ``["url"]`` instead of ``"url"``
 
