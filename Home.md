@@ -8,7 +8,7 @@
  * [C](https://github.com/Tojaj/librepo/tree/master/examples/c)
  * [Python](https://github.com/Tojaj/librepo/tree/master/examples/python)
 
-## Some useful links:
+## Some useful links
 
 * [Python bindings documentation](http://tojaj.github.com/librepo/)
 * [Red Hat Bugzilla](https://bugzilla.redhat.com/buglist.cgi?bug_status=NEW&bug_status=ASSIGNED&bug_status=MODIFIED&bug_status=VERIFIED&component=librepo&list_id=1192749&query_format=advanced)
