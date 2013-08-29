@@ -1,6 +1,6 @@
 ## 1st generation
 
-* Can download only single package at time
+Can download only single package at time
 
 
     gboolean
