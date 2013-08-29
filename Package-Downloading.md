@@ -17,8 +17,7 @@ API:
 
 ## 2nd generation
 
-* Can download multiple packages at time from different mirrors
-* But the mirrors came only from a single repo (multiple URLs) or single base url (one URL) can be used
+* Can download multiple packages at time from different mirrors (but only in scope of single repository)
 
 API:
 
