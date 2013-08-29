@@ -62,6 +62,6 @@ API:
                             GError **err);
 
     gboolean
-    lr_download_packages(GSList *targets,
-                         LrPackageDownloadFlag flags,
-                         GError **err);
+    lr_download_packages_v2(GSList *targets,
+                            LrPackageDownloadFlag flags,
+                            GError **err);
