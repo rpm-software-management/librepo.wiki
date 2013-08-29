@@ -1,7 +1,8 @@
 ## 1st generation
 
-Can download only single package at time
+* Can download only single package at time
 
+API:
 
     gboolean
     lr_download_package(LrHandle *handle,
@@ -18,6 +19,8 @@ Can download only single package at time
 
 * Can download multiple packages at time from different mirrors
 * But the mirrors came only from a single repo (multiple URLs) or single base url (one URL) could be used
+
+API:
 
     LrPackageTarget *
     lr_packagetarget_new(const char *relative_url,
@@ -42,3 +45,4 @@ Can download only single package at time
 * Can download multiple packages at time from different mirrors
 * Each package could be downloaded from different set of URLs (from different repo)
 
+API:
