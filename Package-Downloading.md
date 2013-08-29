@@ -44,5 +44,24 @@ API:
 
 * Can download multiple packages at time from different mirrors
 * Each package could be downloaded from different set of URLs (from different repo)
+* Each package uses network configuration (proxy, timeouts, etc.) from handle related to it.
 
 API:
+
+    LrPackageTarget *
+    lr_packagetarget_new_v2(LrHandle *handle,
+                            const char *relative_url,
+                            const char *dest,
+                            LrChecksumType checksum_type,
+                            const char *checksum,
+                            gint64 expectedsize,
+                            const char *base_url,
+                            gboolean resume,
+                            LrProgressCb progresscb,
+                            void *cbdata,
+                            GError **err);
+
+    gboolean
+    lr_download_packages(GSList *targets,
+                         LrPackageDownloadFlag flags,
+                         GError **err);
