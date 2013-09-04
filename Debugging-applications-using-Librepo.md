@@ -20,7 +20,7 @@ Note: the user_data param is optional and could be omitted:
 
     librepo.set_debug_log_handler(debug_function)
 
-**WARNING:** ``When python debug log handler is used, the librepo starts to be THREAD-UNSAFE!``
+**WARNING:** When python debug log handler is used, the librepo starts to be THREAD-UNSAFE!
 
 ## C
 
