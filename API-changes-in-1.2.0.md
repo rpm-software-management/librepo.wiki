@@ -1,7 +1,7 @@
 ## Common
 
-* Option LRO_MIRRORLIST is deprecated, use LRO_MIRRORLISTURL or LRO_METALINKURL instead.
-* New options LRO_MIRRORLISTURL (LRI_MIRRORLISTURL) for set (get) a mirrorlist URL and LRO_METALINKURL (LRI_METALINKURL) for set (get) a metalink URL.
+* Option ``LRO_MIRRORLIST`` is deprecated, use ``LRO_MIRRORLISTURL`` or ``LRO_METALINKURL`` instead.
+* New options ``LRO_MIRRORLISTURL`` (``LRI_MIRRORLISTURL``) for set (get) a mirrorlist URL and ``LRO_METALINKURL`` (``LRI_METALINKURL``) for set (get) a metalink URL.
 
 ## C
 
