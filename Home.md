@@ -1,5 +1,5 @@
 ## Release notes
-* [API changes in 1.2.0](https://github.com/Tojaj/librepo/wiki/Librepo-on-Glib2-%28API-changes-in-1.0.0%29)
+* [API changes in 1.2.0](https://github.com/Tojaj/librepo/wiki/Librepo-on-Glib2-%28API-changes-in-1.2.0%29)
 * [API changes in 1.0.0](https://github.com/Tojaj/librepo/wiki/Librepo-on-Glib2-%28API-changes-in-1.0.0%29)
 
 ## Documentation
