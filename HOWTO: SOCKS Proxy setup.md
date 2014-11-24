@@ -50,13 +50,13 @@ As a `root`
 
 `tsocks dnf update librepo --disablerepo '*' --enablerepo 'socks_test'`
 
-* Doesn't work
+**Doesn't work**
 
     tsocks on
     dnf update librepo --disablerepo '*' --enablerepo 'socks_test'
     tsocks off
 
-* Doesn't work either
+**Doesn't work either**
 
 ### References:
 
