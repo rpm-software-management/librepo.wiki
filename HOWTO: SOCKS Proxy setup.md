@@ -50,6 +50,14 @@ As a `root`
 
 `tsocks dnf update librepo --disablerepo '*' --enablerepo 'socks_test'`
 
+* Doesn't work
+
+    tsocks on
+    dnf update librepo --disablerepo '*' --enablerepo 'socks_test'
+    tsocks off
+
+* Doesn't work either
+
 ### References:
 
 * http://blog.sanctum.geek.nz/ssh-socks-and-curl/
