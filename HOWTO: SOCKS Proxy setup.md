@@ -7,14 +7,14 @@
 
 ## Setup
 
-* **P** Be sure that sshd is configured correctly
-* **P** Add a record into the `/etc/hosts`
- * `198.145.20.143          mirrors_kernel  # mirrors.kernel.org`
-* **C** Run `ssh -N -D localhost:8001 proxy`
-* **C** Run `curl --proxy socks5h://localhost:8001 mirrors_kernel`
+* **P** - Be sure that sshd is configured correctly
+* **P** - Add a record `198.145.20.143 mirrors_kernel # mirrors.kernel.org` into the `/etc/hosts`
+* **C** - Run `ssh -N -D localhost:8001 proxy`
+* **C** - Run `curl --proxy socks5h://localhost:8001 mirrors_kernel`
 * If everything works, you will get a HTML with response from mirrors.kernel.org
-* **C** Run `curl --proxy socks5h://localhost:8001 mirrors_kernel/fedora/development/rawhide/x86_64/os/repodata/repomd.xml`
-* Now you should have a repomd.xml of fedora rawhide repo for x86_64
+* You can also try:
+ * `curl --proxy socks5h://localhost:8001 mirrors_kernel/fedora/development/rawhide/x86_64/os/repodata/repomd.xml`
+ * ``http_proxy=socks5h://localhost:8001 curl mirrors_kernel/fedora/development/rawhide/x86_64/os/repodata/repomd.xml``
 
 ## Librepo & DNF SOCKS proxy testing
 
@@ -30,16 +30,11 @@
 
 `sudo dnf update librepo --disablerepo '*' --enablerepo 'socks_test'`
 
-* Should fail now, because mirrors_kernel hostname is unknown on **C**
-
-`export http_proxy=socks5h://localhost:8001`
-
-* You can check if you set the proxy correctly by:
-* `curl mirrors_kernel/fedora/development/rawhide/x86_64/os/repodata/repomd.xml`
+* Should fail, because _mirrors_kernel_ hostname is unknown on **C**
 
 `sudo http_proxy=socks5h://localhost:8001 dnf update librepo --disablerepo '*' --enablerepo 'socks_test'`
 
-* Should work know, because we said to dnf to use proxy by the `http_proxy` variable
+* Should work, because we instrument librepo to use the proxy **P** and the **P** knows the _mirror_kernel_ hostname
 
 ## By TSOCKS
 
