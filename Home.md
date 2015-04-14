@@ -4,6 +4,7 @@
 
 ## Documentation
 
+* [Release-guide](https://github.com/Tojaj/librepo/wiki/Release-guide)
 * [Debugging applications using Librepo](https://github.com/Tojaj/librepo/wiki/Debugging-applications-using-Librepo)
 * Examples:
  * [C](https://github.com/Tojaj/librepo/tree/master/examples/c)
