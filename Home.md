@@ -19,5 +19,5 @@
 
 Notes about testing, design rationale, etc.
 
-* https://github.com/Tojaj/librepo/wiki/HOWTO:-GPG
-* https://github.com/Tojaj/librepo/wiki/HOWTO:-SOCKS-Proxy-setup
+* [HOWTO: GPG](https://github.com/Tojaj/librepo/wiki/HOWTO:-GPG)
+* [HOWTO: SOCKS Proxy setup](https://github.com/Tojaj/librepo/wiki/HOWTO:-SOCKS-Proxy-setup)
