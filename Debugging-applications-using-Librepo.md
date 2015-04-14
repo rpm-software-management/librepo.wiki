@@ -1,3 +1,9 @@
+## External program
+
+Set ``LIBREPO_DEBUG`` environmental variable to a positive value and run the external program. E.g.:
+
+    $ LIBREPO_DEBUG="1" dnf update
+
 ## Python
 
 Example of usage:
