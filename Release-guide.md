@@ -78,6 +78,6 @@ Optionally update other branches (fedora or EPEL versions as well)
 
 Tips
 
-    koji build f21 --scratch librepo-X.Y.Z.fcBB.src.rpm    # Sratch build for Fedora 21
-    koji build el6 --scratch librepo-X.Y.Z.fcBB.src.rpm    # Sratch build for EPEL for RHEL 6
+    koji build f23 --scratch librepo-X.Y.Z.fcBB.src.rpm    # Sratch build for Fedora 23
+    koji build dist-6E-epel --scratch librepo-X.Y.Z.fcBB.src.rpm    # Sratch build for EPEL for RHEL 6
     koji build epel7 --scratch librepo-X.Y.Z.fcBB.src.rpm  # Sratch build for EPEL for RHEL 7
