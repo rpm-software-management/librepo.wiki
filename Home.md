@@ -19,6 +19,7 @@
 
 Notes about testing, design rationale, etc.
 
+* [HOWTO: New option to librepo handle](https://github.com/rpm-software-management/librepo/wiki/HOWTO:-implement-new-option-into-librepo-handle)
 * [HOWTO: GPG](https://github.com/Tojaj/librepo/wiki/HOWTO:-GPG)
 * [HOWTO: SOCKS Proxy setup](https://github.com/Tojaj/librepo/wiki/HOWTO:-SOCKS-Proxy-setup)
 * [Design rationale: Download resuming](https://github.com/Tojaj/librepo/wiki/Design-rationale:-Download-resuming)
